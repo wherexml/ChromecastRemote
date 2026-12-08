@@ -656,18 +656,23 @@ section.block {
   gap: 11px;
 }
 .driver-list li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
+  position: relative;
+  padding-left: 20px;
   font-size: 14.5px;
+  line-height: 1.62;
   color: rgba(236, 238, 245, 0.86);
+}
+.driver-list li strong {
+  color: var(--fg);
+  font-weight: 600;
 }
 .driver-list li::before {
   content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56em;
   width: 8px;
   height: 8px;
-  margin-top: 7px;
-  flex: 0 0 auto;
   border-radius: 999px;
   background: var(--mint);
   box-shadow: 0 0 10px rgba(91, 224, 194, 0.6);
