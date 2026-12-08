@@ -137,6 +137,7 @@ final class IOHIDRemoteMonitor {
     var onDeviceInfoChanged: ((RemoteDeviceInfo) -> Void)?
     var onUsageEvent: ((UInt16, Int, [UInt8]) -> Void)?
     var onStatusNote: ((String, Bool) -> Void)?
+    var onAccessDenied: ((Bool) -> Void)?
     private(set) var currentInfo = RemoteDeviceInfo()
     private(set) var physicalUUID: String?
     private(set) var isDeviceOpened = false
@@ -242,6 +243,7 @@ final class IOHIDRemoteMonitor {
         let result = IOHIDDeviceOpen(device, IOOptionBits(kIOHIDOptionsTypeNone))
         if result == kIOReturnSuccess {
             isDeviceOpened = true
+            onAccessDenied?(false)
             let buffer = UnsafeMutablePointer<UInt8>.allocate(capacity: reportCapacity)
             reportBuffer = buffer
             IOHIDDeviceRegisterInputReportCallback(device, buffer, reportCapacity, {
@@ -254,6 +256,7 @@ final class IOHIDRemoteMonitor {
         info.batteryPercent = Self.powerSourceBattery(name: name) ?? Self.hidBattery(device)
         publish(info)
         guard self.device == device else { return }
+        if result == kIOReturnNotPermitted { onAccessDenied?(true) }
         if result != kIOReturnSuccess { onStatusNote?("IOHID 无法打开遥控器 (\(result))", true) }
         if info.batteryPercent == nil { refreshBattery() }
     }

@@ -1,6 +1,8 @@
 import AppKit
 import ApplicationServices
+import CoreBluetooth
 import Foundation
+import IOKit.hid
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -130,6 +132,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         if vm.isAXTrusted != ax { vm.isAXTrusted = ax }
         if vm.isPostEventTrusted != post { vm.isPostEventTrusted = post }
         if vm.isAccessibilityTrusted != combined { vm.isAccessibilityTrusted = combined }
+
+        let btState: SystemPermissionState = {
+            switch CBManager.authorization {
+            case .allowedAlways: return .granted
+            case .denied: return .denied
+            case .restricted: return .restricted
+            case .notDetermined: return .notDetermined
+            @unknown default: return .notDetermined
+            }
+        }()
+        if vm.bluetoothPermission != btState { vm.bluetoothPermission = btState }
+
+        let inputState: SystemPermissionState = {
+            switch IOHIDCheckAccess(kIOHIDRequestTypeListenEvent) {
+            case kIOHIDAccessTypeGranted: return .granted
+            case kIOHIDAccessTypeDenied: return .denied
+            default: return .notDetermined
+            }
+        }()
+        if vm.inputMonitoringPermission != inputState { vm.inputMonitoringPermission = inputState }
+        if inputState == .granted && vm.iohidOpenDenied { vm.iohidOpenDenied = false }
+
+        let profileInstalled = BluetoothLogProfileDetector.isInstalled()
+        if vm.isBluetoothLogProfileInstalled != profileInstalled {
+            vm.isBluetoothLogProfileInstalled = profileInstalled
+            if !profileInstalled && vm.decodedLogPacketCount == 0 {
+                vm.markProfileVerified(false)
+            } else if profileInstalled {
+                vm.isLogRedacted = false
+            }
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -341,7 +374,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         }
     }
 
-    func windowDidBecomeKey(_ notification: Notification) { relayoutMainWindowTrafficLights() }
+    func windowDidBecomeKey(_ notification: Notification) {
+        relayoutMainWindowTrafficLights()
+        refreshAccessibilityStatus()
+        refreshAudioInputState()
+    }
     func windowDidResignKey(_ notification: Notification) { relayoutMainWindowTrafficLights() }
     func windowDidResize(_ notification: Notification) { relayoutMainWindowTrafficLights() }
     func windowDidExitFullScreen(_ notification: Notification) {
@@ -362,6 +399,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
     }
 
     private func openSettingsWindow(page: RemoteBarPage? = nil, section: RemoteSettingsSection? = nil, activateApp: Bool = true) {
+        refreshAccessibilityStatus()
         refreshAudioInputState()
         if let page {
             vm.navigate(to: page, section: section)
@@ -493,10 +531,51 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
             NSApp.terminate(nil)
         }
 
+        vm.onOpenAccessibilitySettings = {
+            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+                NSWorkspace.shared.open(url)
+            }
+        }
+
+        vm.onRequestInputMonitoring = { [weak self] in
+            _ = IOHIDRequestAccess(kIOHIDRequestTypeListenEvent)
+            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
+                NSWorkspace.shared.open(url)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                self?.refreshAccessibilityStatus()
+            }
+        }
+
+        vm.onOpenInputMonitoringSettings = {
+            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
+                NSWorkspace.shared.open(url)
+            }
+        }
+
         vm.onOpenBluetoothSettings = {
             if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Bluetooth") {
                 NSWorkspace.shared.open(url)
             }
+        }
+
+        vm.onOpenSystemBluetooth = {
+            if let url = URL(string: "x-apple.systempreferences:com.apple.BluetoothSettings") {
+                NSWorkspace.shared.open(url)
+            }
+        }
+
+        vm.onOpenProfilesSettings = {
+            if let url = URL(string: "x-apple.systempreferences:com.apple.Profiles-Settings.extension") {
+                NSWorkspace.shared.open(url)
+            }
+        }
+
+        vm.onRefreshPermissions = { [weak self] in
+            guard let self else { return }
+            self.refreshAccessibilityStatus()
+            self.refreshAudioInputState()
+            self.vm.refreshLaunchAtLogin()
         }
 
         vm.onToggleManualMic = { [weak self] in
@@ -662,6 +741,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
             self.lastIOHIDEventAt = Date()
             self.lastIOHIDUsage = usage
             self.handleHIDUsage(usage, reportID: reportID, payload: payload, channel: .iohid)
+        }
+
+        iohidMonitor.onAccessDenied = { [weak self] denied in
+            DispatchQueue.main.async {
+                self?.vm.iohidOpenDenied = denied
+            }
         }
 
         btleLogMonitor.onRunningChanged = { [weak self] running in

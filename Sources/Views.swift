@@ -54,7 +54,7 @@ enum RemoteSettingsSection: String, CaseIterable, Identifiable {
         switch self {
         case .audio: return "麦克风与声卡"
         case .controls: return "飞鼠与按键"
-        case .permissions: return "权限与蓝牙"
+        case .permissions: return "权限设置"
         case .general: return "通用与外观"
         }
     }
@@ -72,10 +72,17 @@ enum RemoteSettingsSection: String, CaseIterable, Identifiable {
         switch self {
         case .audio: return "麦克风 声卡 blackhole 增益 gain adpcm nibble 自动切换 回退 免提 音频"
         case .controls: return "飞鼠 按键 映射 长按 阈值 mouse delay ms"
-        case .permissions: return "权限 辅助功能 蓝牙 atvv 描述文件 mobileconfig 短包 ax postevent"
+        case .permissions: return "权限 辅助功能 蓝牙 输入监控 atvv iohid 描述文件 mobileconfig 虚拟麦 驱动 设备管理 短包 ax postevent"
         case .general: return "通用 外观 浅色 深色 主题 开机 启动 导入 导出 json 配置 恢复 默认"
         }
     }
+}
+
+enum SystemPermissionState: String {
+    case granted = "已授权"
+    case denied = "未授权"
+    case restricted = "受限"
+    case notDetermined = "未询问"
 }
 
 // MARK: - View Model
@@ -86,6 +93,10 @@ final class RemoteBarViewModel: ObservableObject {
     @Published var isAccessibilityTrusted = false
     @Published var isAXTrusted = false
     @Published var isPostEventTrusted = false
+    @Published var bluetoothPermission: SystemPermissionState = .notDetermined
+    @Published var inputMonitoringPermission: SystemPermissionState = .notDetermined
+    @Published var isBluetoothLogProfileInstalled = false
+    @Published var iohidOpenDenied = false
     @Published var isLogStreamRunning = false
     @Published var isLogRedacted = false
     @Published var profileVerified = false
@@ -147,8 +158,14 @@ final class RemoteBarViewModel: ObservableObject {
     var onAppearanceChanged: ((GlisseAppearanceMode) -> Void)?
     var onRestartMonitors: (() -> Void)?
     var onRequestAccessibility: (() -> Void)?
+    var onOpenAccessibilitySettings: (() -> Void)?
+    var onRequestInputMonitoring: (() -> Void)?
+    var onOpenInputMonitoringSettings: (() -> Void)?
     var onRelaunchApp: (() -> Void)?
     var onOpenBluetoothSettings: (() -> Void)?
+    var onOpenSystemBluetooth: (() -> Void)?
+    var onOpenProfilesSettings: (() -> Void)?
+    var onRefreshPermissions: (() -> Void)?
     var onToggleManualMic: (() -> Void)?
     var onInstallVirtualMicDriver: (() -> Void)?
     var onUninstallVirtualMicDriver: (() -> Void)?
@@ -260,29 +277,61 @@ final class RemoteBarViewModel: ObservableObject {
         refreshLaunchAtLogin()
     }
 
+    var isBluetoothAuthorized: Bool {
+        bluetoothPermission == .granted
+    }
+
+    var isBluetoothDenied: Bool {
+        bluetoothPermission == .denied || bluetoothPermission == .restricted || atvvState == .unauthorized
+    }
+
+    var isInputMonitoringGranted: Bool {
+        inputMonitoringPermission == .granted
+    }
+
     var needsProfileHint: Bool {
         if isLogRedacted { return true }
-        if profileVerified { return false }
+        if isBluetoothLogProfileInstalled || profileVerified { return false }
         return deviceInfo.connected && deviceInfo.isKnownShortPacketBatch && decodedLogPacketCount == 0 && iohidPacketCount == 0
     }
 
+    var needsInputMonitoringHint: Bool {
+        iohidOpenDenied && !isInputMonitoringGranted && !deviceInfo.isKnownShortPacketBatch
+    }
+
     var hasPermissionIssue: Bool {
-        !isAccessibilityTrusted || atvvState == .unauthorized || needsProfileHint
+        !isAccessibilityTrusted || isBluetoothDenied || needsProfileHint || needsInputMonitoringHint
+    }
+
+    var corePermissionsReadyCount: Int {
+        (isAccessibilityTrusted ? 1 : 0) + (isBluetoothAuthorized ? 1 : 0)
+    }
+
+    var componentsReadyCount: Int {
+        let keysReady = !isLogRedacted && (isBluetoothLogProfileInstalled || profileVerified || iohidPacketCount > 0)
+        let micReady = isSkylanceDriverActive || blackHoleDeviceName != nil
+        return (keysReady ? 1 : 0) + (micReady ? 1 : 0)
+    }
+
+    var bluetoothProfileBadgeLabel: String {
+        if isLogRedacted { return "已脱敏" }
+        if isBluetoothLogProfileInstalled { return "已安装" }
+        if profileVerified { return "已验证" }
+        return "未安装"
     }
 
     var normalKeyChannelLabel: String {
         if iohidPacketCount > 0 { return "IOHID 正常" }
         if decodedLogPacketCount > 0 { return "日志恢复 (\(decodedLogPacketCount))" }
         if isLogRedacted { return "已脱敏" }
-        if isLogStreamRunning && profileVerified { return "就绪" }
-        if isLogStreamRunning {
-            return deviceInfo.isKnownShortPacketBatch ? "监听中" : "监听中"
-        }
+        if isLogStreamRunning && (isBluetoothLogProfileInstalled || profileVerified) { return "已就绪" }
+        if isBluetoothLogProfileInstalled { return "已安装" }
+        if isLogStreamRunning { return "监听中" }
         return "未运行"
     }
 
     var isNormalKeyChannelHealthy: Bool {
-        iohidPacketCount > 0 || decodedLogPacketCount > 0 || (isLogStreamRunning && profileVerified)
+        !isLogRedacted && (iohidPacketCount > 0 || decodedLogPacketCount > 0 || (isLogStreamRunning && (isBluetoothLogProfileInstalled || profileVerified)))
     }
 
     var accessibilityStatusLabel: String {
@@ -713,37 +762,21 @@ struct MenuBarPopoverView: View {
     }
 
     private func popoverMoreEntries() -> [GlisseMenuEntry] {
-        var items: [GlisseMenuEntry] = [
+        [
+            .item(id: "permissions", title: "权限设置…", systemImage: "shield") {
+                vm.onOpenPage?(.settings, .permissions)
+            },
             .item(id: "settings", title: "打开设置…", systemImage: "gearshape") {
                 vm.onOpenPage?(.settings, .audio)
             },
             .item(id: "mappings", title: "编辑全部键位…", systemImage: "slider.horizontal.3") {
                 vm.onOpenPage?(.mappings, nil)
             },
+            .separator(id: "sep-1"),
             .item(id: "restart", title: "重启全部监听", systemImage: "arrow.clockwise") {
                 vm.onRestartMonitors?()
             },
-            .separator(id: "sep-1"),
-            .item(
-                id: "driver",
-                title: vm.isSkylanceDriverInstalled ? "重装内置虚拟麦…" : "安装内置虚拟麦…",
-                systemImage: "waveform.badge.plus"
-            ) {
-                vm.onInstallVirtualMicDriver?()
-            },
-            .item(id: "profile", title: "安装蓝牙描述文件…", systemImage: "doc.badge.gearshape") {
-                vm.onInstallMobileConfig?()
-            },
         ]
-        if vm.isSkylanceDriverInstalled {
-            items.insert(
-                .item(id: "driver-remove", title: "卸载内置虚拟麦", systemImage: "trash", destructive: true) {
-                    vm.onUninstallVirtualMicDriver?()
-                },
-                at: 5
-            )
-        }
-        return items
     }
 
     private func batteryGaugeCapsule(_ p: GlissePalette, percent: Int) -> some View {
@@ -1111,21 +1144,27 @@ struct MenuBarPopoverView: View {
                     }
                 }
             }
-            if vm.atvvState == .unauthorized {
+            if vm.isBluetoothDenied {
                 if !vm.isAccessibilityTrusted { rowDivider(p) }
-                issueRow(p, title: "蓝牙 ATVV", status: "未授权", actionTitle: "设置") {
-                    vm.onOpenBluetoothSettings?()
+                issueRow(p, title: "蓝牙 ATVV", status: vm.bluetoothPermission.rawValue, actionTitle: "去设置") {
+                    vm.onOpenPage?(.settings, .permissions)
+                }
+            }
+            if vm.needsInputMonitoringHint {
+                if !vm.isAccessibilityTrusted || vm.isBluetoothDenied { rowDivider(p) }
+                issueRow(p, title: "输入监控", status: vm.inputMonitoringPermission.rawValue, actionTitle: "去设置") {
+                    vm.onOpenPage?(.settings, .permissions)
                 }
             }
             if vm.needsProfileHint {
-                if !vm.isAccessibilityTrusted || vm.atvvState == .unauthorized { rowDivider(p) }
+                if !vm.isAccessibilityTrusted || vm.isBluetoothDenied || vm.needsInputMonitoringHint { rowDivider(p) }
                 issueRow(
                     p,
-                    title: "14 颗普通键",
-                    status: vm.isLogRedacted ? "已脱敏" : "需描述文件",
-                    actionTitle: "安装"
+                    title: "蓝牙描述文件",
+                    status: vm.isLogRedacted ? "已脱敏" : "未安装",
+                    actionTitle: "去设置"
                 ) {
-                    vm.onInstallMobileConfig?()
+                    vm.onOpenPage?(.settings, .permissions)
                 }
             }
         }
@@ -1317,7 +1356,7 @@ struct MenuBarPopoverView: View {
             } label: {
                 HStack(spacing: 7) {
                     statusMicroDot(p, label: "AX", ok: vm.isAccessibilityTrusted, warn: !vm.isAccessibilityTrusted)
-                    statusMicroDot(p, label: "ATVV", ok: vm.atvvState == .ready, warn: vm.atvvState == .unauthorized)
+                    statusMicroDot(p, label: "ATVV", ok: vm.atvvState == .ready, warn: vm.isBluetoothDenied)
                     statusMicroDot(p, label: "14键", ok: vm.isNormalKeyChannelHealthy, warn: vm.isLogRedacted)
                 }
                 .padding(.horizontal, 9)
@@ -2694,6 +2733,18 @@ struct SettingsWindowView: View {
                         .foregroundStyle(p.text)
                     WindowDragArea()
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    if vm.settingsSection == .permissions {
+                        GlisseGlassButton(
+                            palette: p,
+                            title: "重新检测",
+                            systemImage: "arrow.clockwise",
+                            height: 28,
+                            padX: 11,
+                            fontSize: 11.5
+                        ) {
+                            vm.onRefreshPermissions?()
+                        }
+                    }
                 }
                 .padding(.horizontal, 32)
                 .frame(height: GlisseMetrics.toolbarHeight)
@@ -3075,11 +3126,93 @@ struct SettingsWindowView: View {
         }
     }
 
+    private func permRoleTag(_ p: GlissePalette, text: String, required: Bool = false) -> some View {
+        Text(text)
+            .font(.system(size: 10, weight: .semibold))
+            .foregroundStyle(required ? p.accentSoftFg : p.inkMuted)
+            .padding(.horizontal, 6.5)
+            .frame(height: 18)
+            .background(Capsule().fill(required ? p.accentSoft : p.fieldBg))
+            .fixedSize(horizontal: true, vertical: false)
+    }
+
+    private func permRow<Control: View>(
+        _ p: GlissePalette,
+        title: String,
+        tag: String,
+        required: Bool = false,
+        hint: String? = nil,
+        help: String,
+        @ViewBuilder control: () -> Control
+    ) -> some View {
+        HStack(spacing: 8) {
+            Text(title)
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(p.text)
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+                .layoutPriority(2)
+            permRoleTag(p, text: tag, required: required)
+                .layoutPriority(1)
+            if let hint, !hint.isEmpty {
+                Text(hint)
+                    .font(.system(size: 11, design: .monospaced))
+                    .foregroundStyle(p.inkMuted)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+            }
+            Spacer(minLength: 8)
+            control()
+                .fixedSize(horizontal: true, vertical: false)
+                .layoutPriority(3)
+        }
+        .padding(.horizontal, 18)
+        .padding(.vertical, 12.5)
+        .help(help)
+    }
+
     @ViewBuilder
     private func settingsPermissionsContent(_ p: GlissePalette) -> some View {
+        // Numeric readiness summary strip
+        HStack(spacing: 0) {
+            metricCell(
+                p,
+                label: "核心权限",
+                value: "\(vm.corePermissionsReadyCount) / 2",
+                color: vm.corePermissionsReadyCount == 2 ? p.success : p.danger,
+                big: true
+            )
+            cellVDivider(p)
+            metricCell(
+                p,
+                label: "系统组件",
+                value: "\(vm.componentsReadyCount) / 2",
+                color: vm.componentsReadyCount == 2 ? p.success : p.warning,
+                big: true
+            )
+            cellVDivider(p)
+            metricCell(
+                p,
+                label: "14 键通道",
+                value: vm.normalKeyChannelLabel,
+                color: vm.isNormalKeyChannelHealthy ? p.success : (vm.isLogRedacted ? p.warning : p.inkSecondary),
+                big: false
+            )
+        }
+        .frame(height: 62)
+        .glisseCard(p, radius: GlisseMetrics.cardRadius, elevated: true)
+
+        // Group 1: macOS Privacy & Security permissions
         prefGroup(p, title: "系统权限") {
-            prefRow(p, title: "辅助功能 (AX / PostEvent)") {
-                HStack(spacing: 8) {
+            permRow(
+                p,
+                title: "辅助功能",
+                tag: "必需",
+                required: true,
+                hint: "AX · PostEvent",
+                help: "向当前前台应用发送快捷键、组合修饰键、媒体键与 60 Hz 飞鼠光标点击。"
+            ) {
+                HStack(spacing: 7) {
                     GlisseBadge(
                         text: vm.accessibilityStatusLabel,
                         background: vm.isAccessibilityTrusted ? p.successBg : p.dangerBg,
@@ -3091,51 +3224,203 @@ struct SettingsWindowView: View {
                             vm.onRequestAccessibility?()
                         }
                     } else if !vm.isPostEventTrusted {
-                        GlissePrimaryPillButton(palette: p, title: "重启生效", height: 27, padX: 12, fontSize: 11.5) {
+                        GlissePrimaryPillButton(palette: p, title: "重启生效", height: 27, padX: 11, fontSize: 11.5) {
                             vm.onRelaunchApp?()
+                        }
+                    } else {
+                        GlisseGlassButton(palette: p, title: "系统设置", height: 27, padX: 10, fontSize: 11.5) {
+                            vm.onOpenAccessibilitySettings?()
                         }
                     }
                 }
             }
             prefDivider(p)
-            prefRow(p, title: "蓝牙 ATVV 语音键") {
-                HStack(spacing: 8) {
+            permRow(
+                p,
+                title: "蓝牙",
+                tag: "必需",
+                required: true,
+                hint: vm.atvvState.rawValue,
+                help: "通过 CoreBluetooth 连接遥控器 ATVV 服务，接收语音键事件与 16/8 kHz ADPCM 音频流。"
+            ) {
+                let btOk = vm.isBluetoothAuthorized
+                let btBad = vm.isBluetoothDenied
+                HStack(spacing: 7) {
                     GlisseBadge(
-                        text: vm.atvvState.rawValue,
-                        background: vm.atvvState == .ready ? p.successBg : (vm.atvvState == .unauthorized ? p.dangerBg : p.fieldBg),
-                        foreground: vm.atvvState == .ready ? p.success : (vm.atvvState == .unauthorized ? p.danger : p.inkSecondary),
-                        dotColor: vm.atvvState == .ready ? p.success : (vm.atvvState == .unauthorized ? p.danger : p.inkMuted)
+                        text: vm.bluetoothPermission.rawValue,
+                        background: btOk ? p.successBg : (btBad ? p.dangerBg : p.fieldBg),
+                        foreground: btOk ? p.success : (btBad ? p.danger : p.inkSecondary),
+                        dotColor: btOk ? p.success : (btBad ? p.danger : p.inkMuted)
                     )
-                    if vm.atvvState == .unauthorized {
-                        GlisseGlassButton(palette: p, title: "蓝牙设置", height: 27, padX: 11, fontSize: 11.5) {
+                    if btBad {
+                        GlissePrimaryPillButton(palette: p, title: "去授权", height: 27, padX: 11, fontSize: 11.5) {
                             vm.onOpenBluetoothSettings?()
+                        }
+                    } else {
+                        GlisseGlassButton(palette: p, title: "蓝牙隐私", height: 27, padX: 10, fontSize: 11.5) {
+                            vm.onOpenBluetoothSettings?()
+                        }
+                    }
+                }
+            }
+            prefDivider(p)
+            permRow(
+                p,
+                title: "输入监控",
+                tag: "原版 HID",
+                required: false,
+                hint: vm.iohidPacketCount > 0 ? "\(vm.iohidPacketCount) 包" : "0x0110",
+                help: "仅原版 Google G9N9N (0x0110 / FW 26.2) 通过 IOHID 直读普通按键时需要；0x011B 短报文批次可不开启。"
+            ) {
+                let inOk = vm.isInputMonitoringGranted
+                let inWarn = vm.needsInputMonitoringHint
+                HStack(spacing: 7) {
+                    GlisseBadge(
+                        text: vm.inputMonitoringPermission.rawValue,
+                        background: inOk ? p.successBg : (inWarn ? p.warningBg : p.fieldBg),
+                        foreground: inOk ? p.success : (inWarn ? p.warning : p.inkSecondary),
+                        dotColor: inOk ? p.success : (inWarn ? p.warning : p.inkMuted)
+                    )
+                    if inOk {
+                        GlisseGlassButton(palette: p, title: "系统设置", height: 27, padX: 10, fontSize: 11.5) {
+                            vm.onOpenInputMonitoringSettings?()
+                        }
+                    } else {
+                        GlisseGlassButton(palette: p, title: "授权", height: 27, padX: 11, fontSize: 11.5) {
+                            vm.onRequestInputMonitoring?()
                         }
                     }
                 }
             }
         }
 
-        prefGroup(p, title: "蓝牙日志描述文件 (14 颗普通键)") {
-            prefRow(p, title: "短包恢复通道", valueHint: vm.deviceInfo.versionHex) {
-                HStack(spacing: 8) {
+        // Group 2: Optional system components (profile & HAL driver)
+        prefGroup(p, title: "系统组件") {
+            permRow(
+                p,
+                title: "蓝牙描述文件",
+                tag: "短包批次",
+                required: false,
+                hint: vm.deviceInfo.connected ? vm.deviceInfo.versionHex : nil,
+                help: "仅针对 com.apple.bluetooth 开启内存 Debug 与非脱敏日志（不强制落盘），用于恢复 macOS BTLEServer 丢弃的 0x011B / 26.0 / 26.7 短按键报文；原版 0x0110 无需安装。"
+            ) {
+                let installed = vm.isBluetoothLogProfileInstalled && !vm.isLogRedacted
+                let warn = vm.isLogRedacted || vm.needsProfileHint
+                HStack(spacing: 6) {
                     GlisseBadge(
-                        text: vm.normalKeyChannelLabel,
-                        background: vm.isNormalKeyChannelHealthy ? p.successBg : (vm.isLogRedacted ? p.warningBg : p.fieldBg),
-                        foreground: vm.isNormalKeyChannelHealthy ? p.success : (vm.isLogRedacted ? p.warning : p.inkSecondary),
-                        dotColor: vm.isNormalKeyChannelHealthy ? p.success : (vm.isLogRedacted ? p.warning : p.inkMuted)
+                        text: vm.bluetoothProfileBadgeLabel,
+                        background: installed ? p.successBg : (warn ? p.warningBg : p.fieldBg),
+                        foreground: installed ? p.success : (warn ? p.warning : p.inkSecondary),
+                        dotColor: installed ? p.success : (warn ? p.warning : p.inkMuted)
                     )
-                    GlisseGlassButton(palette: p, title: "安装…", height: 27, padX: 11, fontSize: 11.5) {
-                        vm.onInstallMobileConfig?()
+                    if installed {
+                        GlisseGlassButton(palette: p, title: "设备管理", height: 27, padX: 9, fontSize: 11.2) {
+                            vm.onOpenProfilesSettings?()
+                        }
+                        GlisseGlassButton(palette: p, title: "重装", height: 27, padX: 9, fontSize: 11.2) {
+                            vm.onInstallMobileConfig?()
+                        }
+                    } else if warn {
+                        GlissePrimaryPillButton(palette: p, title: "安装…", height: 27, padX: 11, fontSize: 11.5) {
+                            vm.onInstallMobileConfig?()
+                        }
+                        GlisseGlassButton(palette: p, title: "设备管理", height: 27, padX: 9, fontSize: 11.2) {
+                            vm.onOpenProfilesSettings?()
+                        }
+                    } else {
+                        GlisseGlassButton(palette: p, title: "安装…", height: 27, padX: 10, fontSize: 11.2) {
+                            vm.onInstallMobileConfig?()
+                        }
+                        GlisseGlassButton(palette: p, title: "设备管理", height: 27, padX: 9, fontSize: 11.2) {
+                            vm.onOpenProfilesSettings?()
+                        }
                     }
-                    GlisseGlassButton(palette: p, title: "Finder", height: 27, padX: 11, fontSize: 11.5) {
+                    GlisseGlassButton(palette: p, title: "Finder", height: 27, padX: 8, fontSize: 11.2) {
                         vm.onRevealMobileConfig?()
                     }
                 }
             }
             prefDivider(p)
-            prefRow(p, title: "监听服务") {
-                GlisseGlassButton(palette: p, title: "重启全部监听", systemImage: "arrow.clockwise", height: 28, padX: 12, fontSize: 11.5) {
-                    vm.onRestartMonitors?()
+            permRow(
+                p,
+                title: "虚拟麦驱动",
+                tag: "语音可选",
+                required: false,
+                hint: vm.blackHoleDeviceName,
+                help: "内置零 GPL CoreAudio HAL 驱动（SkylanceVirtualMic.driver），用于把遥控器语音送入听写/会议软件；也兼容已有 BlackHole 2ch。本应用本身无需系统麦克风权限。"
+            ) {
+                HStack(spacing: 6) {
+                    GlisseBadge(
+                        text: vm.isInstallingVirtualMic
+                            ? "处理中…"
+                            : (vm.isSkylanceDriverActive
+                               ? "已就绪"
+                               : (vm.isSkylanceDriverInstalled
+                                  ? "重载中"
+                                  : (vm.blackHoleDeviceName != nil ? "兼容模式" : "未安装"))),
+                        background: vm.isSkylanceDriverActive
+                            ? p.successBg
+                            : (vm.blackHoleDeviceName != nil ? p.fieldBg : p.warningBg),
+                        foreground: vm.isSkylanceDriverActive
+                            ? p.success
+                            : (vm.blackHoleDeviceName != nil ? p.inkSecondary : p.warning),
+                        dotColor: vm.isSkylanceDriverActive
+                            ? p.success
+                            : (vm.blackHoleDeviceName != nil ? p.accent : p.warning)
+                    )
+                    if vm.isSkylanceDriverInstalled {
+                        GlisseGlassButton(
+                            palette: p,
+                            title: "重装",
+                            height: 27,
+                            padX: 9,
+                            fontSize: 11.2,
+                            disabled: vm.isInstallingVirtualMic
+                        ) {
+                            vm.onInstallVirtualMicDriver?()
+                        }
+                        GlisseGlassButton(
+                            palette: p,
+                            title: "卸载",
+                            height: 27,
+                            padX: 9,
+                            fontSize: 11.2,
+                            disabled: vm.isInstallingVirtualMic
+                        ) {
+                            vm.onUninstallVirtualMicDriver?()
+                        }
+                    } else {
+                        GlissePrimaryPillButton(
+                            palette: p,
+                            title: vm.isInstallingVirtualMic ? "安装中…" : "一键安装",
+                            height: 27,
+                            padX: 11,
+                            fontSize: 11.5,
+                            disabled: vm.isInstallingVirtualMic
+                        ) {
+                            vm.onInstallVirtualMicDriver?()
+                        }
+                    }
+                }
+            }
+        }
+
+        // Group 3: Quick system & service actions
+        prefGroup(p, title: "连接与服务") {
+            prefRow(p, title: "蓝牙配对", valueHint: vm.deviceInfo.connected ? "已连接 · \(vm.deviceInfo.versionHex)" : "返回 + 主页键配对") {
+                GlisseGlassButton(palette: p, title: "系统蓝牙", height: 27, padX: 11, fontSize: 11.5) {
+                    vm.onOpenSystemBluetooth?()
+                }
+            }
+            prefDivider(p)
+            prefRow(p, title: "监听与进程") {
+                HStack(spacing: 7) {
+                    GlisseGlassButton(palette: p, title: "重启监听", systemImage: "arrow.clockwise", height: 27, padX: 10, fontSize: 11.5) {
+                        vm.onRestartMonitors?()
+                    }
+                    GlisseGlassButton(palette: p, title: "重启应用", height: 27, padX: 10, fontSize: 11.5) {
+                        vm.onRelaunchApp?()
+                    }
                 }
             }
         }

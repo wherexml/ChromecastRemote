@@ -546,3 +546,36 @@ final class ConfigStore {
         try? data.write(to: fileURL, options: .atomic)
     }
 }
+
+enum BluetoothLogProfileDetector {
+    static let subsystemPlistPath = "/Library/Preferences/Logging/Subsystems/com.apple.bluetooth.plist"
+    static let managedLoggingPlistPath = "/Library/Managed Preferences/com.apple.system.logging.plist"
+
+    static func isInstalled() -> Bool {
+        let sub = NSDictionary(contentsOfFile: subsystemPlistPath)
+        let managed = NSDictionary(contentsOfFile: managedLoggingPlistPath)
+        return hasDebugPrivateData(subsystemPlist: sub, managedPlist: managed)
+    }
+
+    static func hasDebugPrivateData(subsystemPlist: NSDictionary?, managedPlist: NSDictionary?) -> Bool {
+        if let subsystemPlist, optionsEnableDebugPrivate(subsystemPlist["DEFAULT-OPTIONS"] as? NSDictionary) {
+            return true
+        }
+        if let managedPlist,
+           let subsystems = managedPlist["Subsystems"] as? NSDictionary,
+           let bt = subsystems["com.apple.bluetooth"] as? NSDictionary,
+           optionsEnableDebugPrivate(bt["DEFAULT-OPTIONS"] as? NSDictionary) {
+            return true
+        }
+        return false
+    }
+
+    private static func optionsEnableDebugPrivate(_ options: NSDictionary?) -> Bool {
+        guard let options else { return false }
+        let priv = (options["Enable-Private-Data"] as? NSNumber)?.boolValue ?? false
+        guard priv else { return false }
+        guard let level = options["Level"] as? NSDictionary,
+              let enable = level["Enable"] as? String else { return false }
+        return enable.caseInsensitiveCompare("Debug") == .orderedSame
+    }
+}

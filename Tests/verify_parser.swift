@@ -157,6 +157,41 @@ struct VerifyParser {
         assertEq(orphan.update(hasActiveInputClient: false, at: idleT0.addingTimeInterval(11.5)), nil, "under 12s never-opened cap")
         assertEq(orphan.update(hasActiveInputClient: false, at: idleT0.addingTimeInterval(12.1)), .neverOpened, "auto-stops when no app opens mic")
 
+        // 13. BluetoothLogProfileDetector plist checks
+        let validSub: NSDictionary = [
+            "DEFAULT-OPTIONS": [
+                "Enable-Private-Data": true,
+                "Level": ["Enable": "Debug"],
+            ]
+        ]
+        let noPrivateSub: NSDictionary = [
+            "DEFAULT-OPTIONS": [
+                "Enable-Private-Data": false,
+                "Level": ["Enable": "Debug"],
+            ]
+        ]
+        let infoLevelSub: NSDictionary = [
+            "DEFAULT-OPTIONS": [
+                "Enable-Private-Data": true,
+                "Level": ["Enable": "Info"],
+            ]
+        ]
+        let validManaged: NSDictionary = [
+            "Subsystems": [
+                "com.apple.bluetooth": [
+                    "DEFAULT-OPTIONS": [
+                        "Enable-Private-Data": 1,
+                        "Level": ["Enable": "debug"],
+                    ]
+                ]
+            ]
+        ]
+        assertEq(BluetoothLogProfileDetector.hasDebugPrivateData(subsystemPlist: nil, managedPlist: nil), false, "nil plists => not installed")
+        assertEq(BluetoothLogProfileDetector.hasDebugPrivateData(subsystemPlist: validSub, managedPlist: nil), true, "valid subsystem plist")
+        assertEq(BluetoothLogProfileDetector.hasDebugPrivateData(subsystemPlist: noPrivateSub, managedPlist: nil), false, "private data disabled")
+        assertEq(BluetoothLogProfileDetector.hasDebugPrivateData(subsystemPlist: infoLevelSub, managedPlist: nil), false, "info level insufficient")
+        assertEq(BluetoothLogProfileDetector.hasDebugPrivateData(subsystemPlist: nil, managedPlist: validManaged), true, "valid managed profile plist")
+
         print("ALL PARSER & CONFIG CHECKS PASSED")
     }
 }
