@@ -35,7 +35,7 @@
 
   <!-- Top Title -->
   <text x="768" y="158" text-anchor="middle" font-family="-apple-system, SF Pro Display, Inter, sans-serif" font-size="40" font-weight="600" letter-spacing="-0.6" fill="#181D38">ChromecastRemote</text>
-  <text x="768" y="202" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="20" fill="#687296">v1.0.0 · Apple silicon · Signed &amp; Notarized</text>
+  <text x="768" y="202" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="20" fill="#687296">v1.0.1 · Apple silicon · Signed &amp; Notarized</text>
 
   <!-- Center Flow Arrow -->
   <line x1="684" y1="448" x2="836" y2="448" stroke="url(#arrowGrad)" stroke-width="7" stroke-linecap="round"/>

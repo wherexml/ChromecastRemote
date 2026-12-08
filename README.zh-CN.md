@@ -33,7 +33,7 @@
 
 ## 快速安装
 
-前往 [中文官网](https://chromecastremote.pages.dev/zh/) 或 [GitHub Releases](https://github.com/wherexml/ChromecastRemote/releases/latest) 下载经 **Developer ID 签名与 Apple 公证** 的 `ChromecastRemote-1.0.0-arm64.dmg`，拖入 **应用程序（Applications）** 即可运行。
+前往 [中文官网](https://chromecastremote.pages.dev/zh/) 或 [GitHub Releases](https://github.com/wherexml/ChromecastRemote/releases/latest) 下载经 **Developer ID 签名与 Apple 公证** 的 `ChromecastRemote-1.0.1-arm64.dmg`，拖入 **应用程序（Applications）** 即可运行。
 
 配置文件位于 `~/Library/Application Support/ChromecastRemote/mappings.json`（首次启动若检测到旧版 `ChromecastRemoteBar/mappings.json` 会自动复制迁移，保留原文件）。
 

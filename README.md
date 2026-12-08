@@ -48,7 +48,7 @@
 
 ## Install
 
-Download the signed & Apple-notarized **`ChromecastRemote-1.0.0-arm64.dmg`** from [chromecastremote.pages.dev](https://chromecastremote.pages.dev) or [GitHub Releases](https://github.com/wherexml/ChromecastRemote/releases/latest), drag **ChromecastRemote.app** to **Applications**, and launch.
+Download the signed & Apple-notarized **`ChromecastRemote-1.0.1-arm64.dmg`** from [chromecastremote.pages.dev](https://chromecastremote.pages.dev) or [GitHub Releases](https://github.com/wherexml/ChromecastRemote/releases/latest), drag **ChromecastRemote.app** to **Applications**, and launch.
 
 ### First-Run Permissions
 
