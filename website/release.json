@@ -1,0 +1,14 @@
+{
+  "name": "ChromecastRemote",
+  "version": "1.0.0",
+  "arch": "arm64",
+  "minMacOS": "14.0",
+  "fileName": "ChromecastRemote-1.0.0-arm64.dmg",
+  "bytes": 4279876,
+  "sizeLabel": "4.1 MB DMG",
+  "sha256": "3e8da503cab0261cce828124c9dfc08b8cfb6514eeb7a931ef12211b33e39078",
+  "notarized": true,
+  "cdnUrl": "/downloads/ChromecastRemote-1.0.0-arm64.dmg",
+  "githubUrl": "https://github.com/wherexml/ChromecastRemote/releases/download/v1.0.0/ChromecastRemote-1.0.0-arm64.dmg",
+  "releasePageUrl": "https://github.com/wherexml/ChromecastRemote/releases/tag/v1.0.0"
+}

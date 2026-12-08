@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChromecastRemote — Native macOS Controller &amp; Virtual Mic for Google TV Remote</title>
+  <meta name="description" content="Open-source, Apple-notarized macOS app that turns the Chromecast G9N9N Bluetooth remote into a 15-button shortcut controller, 60 Hz air-mouse, and built-in zero-dependency virtual microphone.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05060a">
+  <link rel="canonical" href="https://chromecastremote.pages.dev/">
+  <link rel="alternate" hreflang="en" href="https://chromecastremote.pages.dev/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://chromecastremote.pages.dev/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://chromecastremote.pages.dev/">
+  <link rel="icon" type="image/png" href="/assets/icon.png">
+  <link rel="apple-touch-icon" href="/assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ChromecastRemote">
+  <meta property="og:title" content="ChromecastRemote — Native macOS Controller for G9N9N Remote">
+  <meta property="og:description" content="15 remappable keys, 60 Hz air-mouse, ATVV voice button, and a built-in 80 KB CoreAudio virtual mic driver. Open source (MIT) &amp; Apple notarized.">
+  <meta property="og:image" content="https://chromecastremote.pages.dev/assets/icon.png">
+  <link rel="stylesheet" href="/assets/style.css?v=1">
+  <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ChromecastRemote",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 14.0 or later (Apple silicon)",
+    "softwareVersion": "1.0.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://chromecastremote.pages.dev/",
+    "downloadUrl": "https://chromecastremote.pages.dev/downloads/ChromecastRemote-1.0.0-arm64.dmg",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }</script>
+</head>
+<body>
+  <header class="nav" id="top">
+    <div class="nav-capsule">
+      <a class="brand" href="#hero">
+        <img src="/assets/icon.png" width="30" height="30" alt="ChromecastRemote logo">
+        <span>ChromecastRemote</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#showcase">Interface</a>
+        <a href="#features">Features</a>
+        <a href="#driver">Virtual Mic</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#faq">FAQ</a>
+        <a href="#download">Download</a>
+      </nav>
+      <div class="nav-end">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="/" lang="en" aria-current="page">EN</a>
+          <a href="/zh/" lang="zh-Hans">中文</a>
+        </nav>
+        <a class="nav-gh" href="https://github.com/wherexml/ChromecastRemote" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="nav-panel" id="nav-panel" hidden aria-label="Mobile menu">
+      <a href="#showcase">Interface</a>
+      <a href="#features">Features</a>
+      <a href="#driver">Virtual Mic</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#faq">FAQ</a>
+      <a href="#download">Download</a>
+      <a href="https://github.com/wherexml/ChromecastRemote" target="_blank" rel="noopener">GitHub Repository ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <canvas id="hero-field" class="field" aria-hidden="true"></canvas>
+      <div class="hero-halo" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-badge">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Open Source · MIT · Signed &amp; Apple Notarized</span>
+        </div>
+        <div>
+          <span class="hero-icon-wrap">
+            <img src="/assets/icon.png" width="92" height="92" alt="ChromecastRemote app icon">
+          </span>
+        </div>
+        <h1>Control your Mac from a <span class="hero-accent">pocket remote</span></h1>
+        <p class="hero-lede">
+          Turn any Google TV / Chromecast Bluetooth remote (G9N9N) into a native macOS hotkey pad, 60 Hz air-mouse, and wireless voice-dictation microphone — complete with a built-in zero-dependency CoreAudio driver.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-glow" data-dl-primary href="/downloads/ChromecastRemote-1.0.0-arm64.dmg" download="ChromecastRemote-1.0.0-arm64.dmg">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c.03 3.03 2.66 4.04 2.69 4.05-.02.07-.42 1.44-1.39 2.85-.84 1.22-1.71 2.44-3.08 2.47-1.34.03-1.78-.8-3.32-.8-1.54 0-2.02.77-3.29.83-1.32.05-2.32-1.32-3.17-2.54-1.73-2.5-3.05-7.07-1.28-10.16.88-1.53 2.45-2.5 4.15-2.53 1.3-.03 2.52.88 3.31.88.79 0 2.27-1.09 3.82-.93.65.03 2.5.26 3.69 2.01-.1.06-2.2 1.28-2.13 3.87ZM14.5 5.02c.7-.85 1.17-2.03 1.04-3.21-1.01.04-2.24.67-2.96 1.52-.65.75-1.22 1.95-1.07 3.1 1.13.09 2.28-.57 2.99-1.41Z"/></svg>
+            <span>Download for Mac</span>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/wherexml/ChromecastRemote" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>View on GitHub</span>
+          </a>
+        </div>
+        <p class="hero-fine">
+          <strong data-release-version>v1.0.0</strong> · <span data-release-size>4.1 MB DMG</span> · Apple silicon · macOS 14.0+ · Includes <span class="mono">SkylanceVirtualMic.driver</span>
+        </p>
+
+        <figure class="hero-stage">
+          <div class="hero-stage-inner">
+            <img src="/assets/mainwindow-overview.png" alt="ChromecastRemote interactive keymap main window on macOS">
+          </div>
+          <div class="hero-stage-pills">
+            <span class="stage-pill"><i></i>Liquid Glass 4-Page Native App</span>
+            <span class="stage-pill"><i class="mint"></i>0x0110 &amp; 0x011B Short-Packet Support</span>
+            <span class="stage-pill"><i class="purple"></i>Built-in 80 KB MIT Audio Driver</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="showcase">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Interface</p>
+            <h2>Designed to feel built into macOS</h2>
+            <p>Native SwiftUI and CoreGraphics with zero web views or Electron bloat. Every preview below is a real 2× Retina render from the shipping app.</p>
+          </div>
+          <div class="showcase-tabs" role="tablist" aria-label="Interface views">
+            <button class="tab-btn" role="tab" aria-selected="true" data-tab="popover">Menu-Bar Popover</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="menubar">5-State Icon</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="driver">Audio &amp; Driver</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="keymap">Keymap Sheet</button>
+          </div>
+        </div>
+
+        <div class="showcase-card">
+          <div class="showcase-panel is-active" data-panel="popover">
+            <div class="showcase-bar">
+              <div>
+                <h3>Control Center 2×2 Bento Popover</h3>
+                <p>Live-illuminating miniature G9N9N remote, instant workflow presets, embedded mic level meter, and collapsible keymap / signal drawers.</p>
+              </div>
+              <div class="mode-toggle" data-toggle-group data-target-img="img-popover">
+                <button type="button" aria-pressed="true" data-src="/assets/popover-dark.png">Dark</button>
+                <button type="button" aria-pressed="false" data-src="/assets/popover-light.png">Light</button>
+              </div>
+            </div>
+            <div class="showcase-media">
+              <img id="img-popover" src="/assets/popover-dark.png" alt="ChromecastRemote Control Center popover dark mode">
+            </div>
+          </div>
+
+          <div class="showcase-panel" data-panel="menubar">
+            <div class="showcase-bar">
+              <div>
+                <h3>Bespoke 5-State Menu-Bar Silhouette</h3>
+                <p>Drawn dynamically in CoreGraphics at 20×18 pt — crisp at 1×/2×/3× Retina on both light and dark macOS menu bars.</p>
+              </div>
+            </div>
+            <div class="showcase-media">
+              <img src="/assets/menubar-states.png" alt="5-state custom Chromecast G9N9N menu-bar icons">
+            </div>
+          </div>
+
+          <div class="showcase-panel" data-panel="driver">
+            <div class="showcase-bar">
+              <div>
+                <h3>One-Click Virtual Mic Management</h3>
+                <p>Install or uninstall the bundled MIT-licensed <span class="mono">SkylanceVirtualMic.driver</span> with native Touch ID approval, or run in BlackHole compatibility mode.</p>
+              </div>
+              <div class="mode-toggle" data-toggle-group data-target-img="img-driver">
+                <button type="button" aria-pressed="true" data-src="/assets/settings-driver-dark.png">Skylance Ready</button>
+                <button type="button" aria-pressed="false" data-src="/assets/settings-driver-light.png">Compat Mode</button>
+              </div>
+            </div>
+            <div class="showcase-media">
+              <img id="img-driver" src="/assets/settings-driver-dark.png" alt="Settings Microphone and Audio page">
+            </div>
+          </div>
+
+          <div class="showcase-panel" data-panel="keymap">
+            <div class="showcase-bar">
+              <div>
+                <h3>Printable &amp; Exportable G9N9N Cheat Sheet</h3>
+                <p>Built right into the app bundle in vector SVG and 2400×1547 Retina PNG for quick desk reference.</p>
+              </div>
+            </div>
+            <div class="showcase-media">
+              <img src="/assets/keymap-guide.png" alt="High-resolution G9N9N remote keymap cheat sheet">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Capabilities</p>
+            <h2>Every quirk of real G9N9N hardware, solved</h2>
+          </div>
+        </div>
+        <div class="bento-grid">
+          <article class="bento-card">
+            <span class="bento-icon"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M7.5 12a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
+            <h3>Triple-channel capture</h3>
+            <p>Combines CoreBluetooth ATVV, native IOHID, and a zero-regex <span class="mono">BTLEServer</span> log scanner so both original <span class="mono">0x0110</span> and short-packet <span class="mono">0x011B</span> batches deliver all 15 buttons reliably.</p>
+            <div class="bento-mini"><span class="chip accent">ATVV</span><span class="chip">IOHID</span><span class="chip cyan">BTLEServer</span></div>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-icon"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4.5M8.5 21.5h7"/></svg></span>
+            <h3>Built-in ADPCM voice bridge</h3>
+            <p>Decodes 1992 IMA-ADPCM 8/16 kHz streams with selectable nibble order, configurable gain, and phase-continuous cross-packet resampling straight into CoreAudio.</p>
+            <div class="bento-mini"><span class="chip mint">127.9 dB SNR</span><span class="chip">16k → 48k Hz</span></div>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-icon"><svg viewBox="0 0 24 24"><path d="M12 3v4m0 10v4M3 12h4m10 0h4"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <h3>Zero-dot smart input routing</h3>
+            <p>Switches macOS default input only while speaking, monitors active external clients via macOS 14.2+ Process Object API (no mic permission prompt), and restores your desktop mic automatically.</p>
+            <div class="bento-mini"><span class="chip accent">Auto-Switch</span><span class="chip">Idle Auto-Stop</span></div>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-icon"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-6.5 1.5L10 20 5 3z"/></svg></span>
+            <h3>60 Hz accelerated air-mouse</h3>
+            <p>Toggle D-pad cursor control with one click. Smooth acceleration curve, <span class="mono">1/√2</span> diagonal normalization, OK left-click, Back right-click, and volume-rocker scrolling.</p>
+            <div class="bento-mini"><span class="chip mint">60 Hz</span><span class="chip">1/√2 Normalized</span></div>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h2m3 0h2m3 0h0M7 14h10"/></svg></span>
+            <h3>Press, long-press &amp; chords</h3>
+            <p>Map shortcuts, left/right device-masked modifier chords (<span class="mono">fn + left ⇧</span>), double-modifier taps, media keys, system actions, surrogate-safe UTF-16 text, shell commands, or app launches.</p>
+            <div class="bento-mini"><span class="chip cyan">fn + ⇧</span><span class="chip">5 Presets</span><span class="chip">35 Actions</span></div>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <h3>Stuck-key &amp; 60s stream guards</h3>
+            <p>Always accepts release reports without paired dispatch lines, enforces a 60s safety timeout, and proactively renews <span class="mono">0x011B</span> hardware mic streams at 54s before they drop.</p>
+            <div class="bento-mini"><span class="chip">54s Renewal</span><span class="chip">0 Stuck Keys</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="metrics">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <p class="stat-val">0</p>
+            <p class="stat-lbl">External Swift or C dependencies — pure Apple system frameworks</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-val">80<small>KB</small></p>
+            <p class="stat-lbl">Bundled pure-C11 <span class="mono">AudioServerPlugIn</span> virtual mic driver</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-val">57<small>/57</small></p>
+            <p class="stat-lbl">Automated checks passing (Swift + C host + ASan/UBSan/TSan)</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-val">15</p>
+            <p class="stat-lbl">Fully remappable physical keys with independent long-press slots</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="driver">
+      <div class="container">
+        <div class="driver-split">
+          <div>
+            <p class="kicker">SkylanceVirtualMic.driver</p>
+            <h2 style="margin:0 0 12px;font-size:clamp(26px,3.3vw,36px);letter-spacing:-0.03em;line-height:1.15;">First-party virtual mic, shipped right inside the app</h2>
+            <p style="margin:0;color:var(--mute);font-size:15px;">No third-party audio installs or GPL bundling headaches. Clean-room implemented in pure C11 directly against Apple’s public <span class="mono">CoreAudio/AudioServerPlugIn.h</span>.</p>
+            <ul class="driver-list">
+              <li><strong>Zero speaker hijacks:</strong> output scope returns <span class="mono">CanBeDefaultDevice = 0</span>, so macOS never routes music or alerts to your mic.</li>
+              <li><strong>Wait-free realtime audio path:</strong> 128 KB static 64-bit atomic stereo ring buffer — zero locks, zero <span class="mono">malloc</span>, zero logging on the CoreAudio thread.</li>
+              <li><strong>Sanitizer verified:</strong> 15/15 host tests pass under Release <span class="mono">-Werror</span>, ASan, UBSan, and ThreadSanitizer (0 data races).</li>
+              <li><strong>Instant silence on stop:</strong> never replays stale ring-buffer audio when the remote stops transmitting.</li>
+              <li><strong>Backwards compatible:</strong> seamlessly detects existing <span class="mono">BlackHole 2ch</span> until you click <em>Install</em> to switch.</li>
+            </ul>
+          </div>
+          <div class="driver-shot">
+            <img src="/assets/settings-driver-dark.png" alt="Skylance Remote Mic active inside ChromecastRemote Settings">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="hardware">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Hardware Compatibility</p>
+            <h2>Tested across original and third-party batches</h2>
+            <p>Pair your remote via macOS Bluetooth Settings (<span class="mono">VID 0x18D1 / PID 0x9450</span>). Hold <strong>Back + Home</strong> until the LED pulses to enter pairing mode.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="compat">
+            <thead>
+              <tr>
+                <th>Remote Batch</th>
+                <th>HID Version / FW</th>
+                <th>Voice Key &amp; Mic (ATVV)</th>
+                <th>14 Standard Keys</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Google G9N9N (Original)</strong></td>
+                <td class="mono">0x0110 · 26.2</td>
+                <td><span class="chip mint">Native BLE</span></td>
+                <td><span class="chip mint">Native IOHID</span></td>
+                <td>Works with zero configuration profile</td>
+              </tr>
+              <tr>
+                <td><strong>Google G9N9N (Updated FW)</strong></td>
+                <td class="mono">26.0 / 26.7</td>
+                <td><span class="chip mint">Native BLE</span></td>
+                <td><span class="chip cyan">Log Profile</span></td>
+                <td>1-byte Report ID 1 index table auto-decoded</td>
+              </tr>
+              <tr>
+                <td><strong>Compatible G9N9N (<span class="mono">zhuhai_jieli</span>)</strong></td>
+                <td class="mono">0x011B · 0.0.1</td>
+                <td><span class="chip mint">Native BLE</span></td>
+                <td><span class="chip cyan">Log Profile</span></td>
+                <td>2-byte LE short packets + 54s auto stream renewal</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">FAQ</p>
+            <h2>Common questions</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Why does Gatekeeper trust ChromecastRemote without terminal hacks?</summary>
+            <div class="faq-body"><p>Official DMG releases are signed with Skylance LLC’s Developer ID Application certificate (Hardened Runtime enabled), notarized by Apple, and stapled on both the inner <code>.app</code> (including <code>SkylanceVirtualMic.driver</code>) and the outer <code>.dmg</code>.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need to install BlackHole separately?</summary>
+            <div class="faq-body"><p>No. ChromecastRemote bundles our own 80 KB MIT-licensed <code>SkylanceVirtualMic.driver</code>. Click <strong>Install</strong> inside the app (one Touch ID / admin prompt) and <code>Skylance Remote Mic</code> appears automatically. If you already use <code>BlackHole 2ch</code>, it continues working in compatibility mode.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Why do 0x011B / 26.7 remotes need the optional Bluetooth logging profile?</summary>
+            <div class="faq-body"><p>Those firmware revisions emit shorter HID input reports than declared in their descriptor, so macOS drops them before <code>IOHIDDevice</code> callbacks fire. Installing the bundled <code>ChromecastRemote-BluetoothLogging.mobileconfig</code> enables in-memory debug output strictly for <code>com.apple.bluetooth</code> (never global private logs) so all 14 standard buttons recover instantaneously. The voice button and microphone always work without any profile.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Does it work with MagicSpeak, Wispr Flow, Superwhisper, or macOS Dictation?</summary>
+            <div class="faq-body"><p>Yes. Any voice app that listens to a keyboard hotkey (such as <code>fn</code>, <code>fn + left ⇧</code>, or double <code>⌥ Option</code>) and records from the macOS default input microphone works immediately. Built-in presets are included for single-tap toggle and hold-to-talk workflows.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Where are my key mappings stored, and does any data leave my Mac?</summary>
+            <div class="faq-body"><p>Nowhere — ChromecastRemote makes zero network requests and contains zero telemetry. All settings live locally in <code>~/Library/Application Support/ChromecastRemote/mappings.json</code>.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="download">
+      <div class="download-band">
+        <p class="kicker">Free &amp; Open Source</p>
+        <h2>Download ChromecastRemote</h2>
+        <p class="sub">Signed with Developer ID, notarized by Apple, and MIT-licensed on GitHub. Drag to Applications and pair your remote in under a minute.</p>
+        <div class="cta-row">
+          <a class="btn btn-glow" data-dl-primary href="/downloads/ChromecastRemote-1.0.0-arm64.dmg" download="ChromecastRemote-1.0.0-arm64.dmg">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+            <span>Download DMG (<span data-release-version>v1.0.0</span>)</span>
+          </a>
+          <a class="btn btn-secondary" data-dl-github href="https://github.com/wherexml/ChromecastRemote/releases/latest" target="_blank" rel="noopener">
+            <span>GitHub Release Mirror ↗</span>
+          </a>
+        </div>
+        <p class="hero-fine">Apple silicon (M1–M6) · macOS 14.0+ · <span data-release-size>4.1 MB DMG</span></p>
+        <div class="sha-bar">
+          <span class="mono">SHA-256</span>
+          <code class="mono" data-release-sha>3e8da503cab0261cce828124c9dfc08b8cfb6514eeb7a931ef12211b33e39078</code>
+          <button type="button" class="sha-copy" data-copy-sha data-copied="Copied">Copy</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <span class="brand">
+          <img src="/assets/icon.png" width="24" height="24" alt="">
+          <span>ChromecastRemote</span>
+        </span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://github.com/wherexml/ChromecastRemote" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/wherexml/ChromecastRemote/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/wherexml/ChromecastRemote/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+          <a href="/zh/">简体中文</a>
+        </nav>
+      </div>
+      <p class="footer-note">
+        Copyright © 2026 Skylance LLC. Released under the MIT License. Independent open-source utility — not affiliated with, sponsored by, or endorsed by Google LLC. Chromecast and Google TV are trademarks of Google LLC.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/assets/main.js?v=1" defer></script>
+</body>
+</html>

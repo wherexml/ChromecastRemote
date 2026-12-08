@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" width="1536" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1536" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4F6FD"/>
+      <stop offset="52%" stop-color="#ECF0FB"/>
+      <stop offset="100%" stop-color="#E3E9F9"/>
+    </linearGradient>
+    <radialGradient id="auraL" cx="456" cy="448" r="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#525AE0" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#525AE0" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#525AE0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auraR" cx="1080" cy="448" r="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5BE0C2" stop-opacity="0.20"/>
+      <stop offset="60%" stop-color="#5BE0C2" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#5BE0C2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arrowGrad" x1="690" y1="448" x2="846" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#525AE0" stop-opacity="0.35"/>
+      <stop offset="65%" stop-color="#525AE0" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#2FBFA4" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect width="1536" height="1024" fill="url(#bg)"/>
+  <rect width="1536" height="1024" fill="url(#auraL)"/>
+  <rect width="1536" height="1024" fill="url(#auraR)"/>
+
+  <!-- Subtle glass drop wells centered at (456, 448) and (1080, 448) matching Finder icon_locations (228, 224) & (540, 224) -->
+  <rect x="284" y="276" width="344" height="344" rx="76" fill="#FFFFFF" fill-opacity="0.62" stroke="#FFFFFF" stroke-width="3"/>
+  <rect x="284" y="276" width="344" height="344" rx="76" fill="none" stroke="#525AE0" stroke-opacity="0.12" stroke-width="2"/>
+
+  <rect x="908" y="276" width="344" height="344" rx="76" fill="#FFFFFF" fill-opacity="0.54" stroke="#FFFFFF" stroke-width="3"/>
+  <rect x="908" y="276" width="344" height="344" rx="76" fill="none" stroke="#525AE0" stroke-opacity="0.16" stroke-width="2.5" stroke-dasharray="14 12"/>
+
+  <!-- Top Title -->
+  <text x="768" y="158" text-anchor="middle" font-family="-apple-system, SF Pro Display, Inter, sans-serif" font-size="40" font-weight="600" letter-spacing="-0.6" fill="#181D38">ChromecastRemote</text>
+  <text x="768" y="202" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="20" fill="#687296">v1.0.0 · Apple silicon · Signed &amp; Notarized</text>
+
+  <!-- Center Flow Arrow -->
+  <line x1="684" y1="448" x2="836" y2="448" stroke="url(#arrowGrad)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 812 422 L 842 448 L 812 474" fill="none" stroke="#2FBFA4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Fixed Single-Line English Hint (clear below Finder icon labels) -->
+  <text x="768" y="836" text-anchor="middle" font-family="-apple-system, SF Pro Text, Inter, sans-serif" font-size="25" font-weight="500" fill="#4B5373">Drag ChromecastRemote to Applications</text>
+  <text x="768" y="886" text-anchor="middle" font-family="-apple-system, SF Pro Text, sans-serif" font-size="18" fill="#7D86A6">Includes built-in SkylanceVirtualMic.driver · macOS 14.0+</text>
+</svg>

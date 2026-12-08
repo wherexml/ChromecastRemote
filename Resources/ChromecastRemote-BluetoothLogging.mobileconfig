@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <key>PayloadDescription</key>
+            <string>仅针对 com.apple.bluetooth 子系统开启实时 Debug 日志与非脱敏输出（不强制落盘），用于恢复 macOS BTLEServer 丢弃的 Chromecast Remote 短按键报文。</string>
+            <key>PayloadDisplayName</key>
+            <string>蓝牙 HID 实时日志配置 (com.apple.bluetooth)</string>
+            <key>PayloadIdentifier</key>
+            <string>cc.skylance.chromecast-remote.bt-logging.payload</string>
+            <key>PayloadOrganization</key>
+            <string>Skylance Local</string>
+            <key>PayloadType</key>
+            <string>com.apple.system.logging</string>
+            <key>PayloadUUID</key>
+            <string>9B63E4D2-3C7F-4D88-9A14-7A2C1B8E011B</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>Subsystems</key>
+            <dict>
+                <key>com.apple.bluetooth</key>
+                <dict>
+                    <key>DEFAULT-OPTIONS</key>
+                    <dict>
+                        <key>Enable-Private-Data</key>
+                        <true/>
+                        <key>Level</key>
+                        <dict>
+                            <key>Enable</key>
+                            <string>Debug</string>
+                        </dict>
+                    </dict>
+                </dict>
+            </dict>
+        </dict>
+    </array>
+    <key>PayloadDescription</key>
+    <string>仅对 com.apple.bluetooth 子系统启用实时内存调试日志，不影响其他系统或应用隐私数据，可随时在「系统设置 → 通用 → 设备管理」中一键移除。</string>
+    <key>PayloadDisplayName</key>
+    <string>ChromecastRemote 蓝牙按键兼容配置</string>
+    <key>PayloadIdentifier</key>
+    <string>cc.skylance.chromecast-remote.bt-logging</string>
+    <key>PayloadOrganization</key>
+    <string>Skylance Local</string>
+    <key>PayloadRemovalDisallowed</key>
+    <false/>
+    <key>PayloadScope</key>
+    <string>System</string>
+    <key>PayloadType</key>
+    <string>Configuration</string>
+    <key>PayloadUUID</key>
+    <string>4C1A8E70-55D2-4F99-8B21-6E0D3F945001</string>
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+</dict>
+</plist>

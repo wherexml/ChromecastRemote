@@ -1,0 +1,380 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1160" width="1800" height="1160">
+  <defs>
+    <style>
+      .sans { font-family: "PingFang SC", "Hiragino Sans GB", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+      .mono { font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace; }
+      .mono-b { font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace; font-weight: 700; }
+      .mono-sb { font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace; font-weight: 600; }
+    </style>
+
+    <!-- Studio Canvas Backdrop -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8F9FC"/>
+      <stop offset="100%" stop-color="#ECEFF6"/>
+    </linearGradient>
+
+    <!-- Ceramic White Remote Shell -->
+    <linearGradient id="remoteShell" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F7F8FB"/>
+      <stop offset="100%" stop-color="#EAEEF5"/>
+    </linearGradient>
+
+    <!-- Subtle Recessed D-Pad Surface -->
+    <radialGradient id="dpadWell" cx="0.45" cy="0.35" r="0.65">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="78%" stop-color="#F1F4F9"/>
+      <stop offset="100%" stop-color="#E4E9F2"/>
+    </radialGradient>
+
+    <!-- Raised White Button -->
+    <linearGradient id="btnWhite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F3F8"/>
+    </linearGradient>
+
+    <!-- Matte Black Assistant Button -->
+    <linearGradient id="btnBlack" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#272A30"/>
+      <stop offset="100%" stop-color="#111317"/>
+    </linearGradient>
+
+    <!-- Highlighted MagicSpeak Card -->
+    <linearGradient id="cardMagic" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F3F5FF"/>
+    </linearGradient>
+
+    <!-- Soft Layered Shadows -->
+    <filter id="remoteShadow" x="-30%" y="-12%" width="160%" height="130%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#1E293B" flood-opacity="0.13"/>
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#1E293B" flood-opacity="0.06"/>
+    </filter>
+    <filter id="cardShadow" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <filter id="btnShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <filter id="magicGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#4F46E5" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1800" height="1160" fill="url(#bgGrad)"/>
+
+  <!-- Subtle Radial Highlight Behind Remote -->
+  <ellipse cx="900" cy="590" rx="280" ry="430" fill="#FFFFFF" opacity="0.72"/>
+
+  <!-- ======================== HEADER ======================== -->
+  <g id="header">
+    <text x="72" y="72" class="sans" font-size="30" font-weight="700" fill="#0F172A" letter-spacing="-0.4">Chromecast Remote · 专属按键速查图</text>
+    <text x="72" y="104" class="sans" font-size="14.5" fill="#64748B">适配 MagicSpeak 听写 / 翻译 / 指哪说哪 · 单击立即触发，带长按功能的按键松手触发单击（长按阈值 550 ms）</text>
+
+    <!-- Legend Pills (Right Aligned) -->
+    <g transform="translate(1152, 52)">
+      <rect x="0" y="0" width="148" height="32" rx="16" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+      <circle cx="18" cy="16" r="5" fill="#4F46E5"/>
+      <text x="31" y="21" class="sans" font-size="12.5" font-weight="600" fill="#3730A3">MagicSpeak 核心</text>
+
+      <rect x="160" y="0" width="122" height="32" rx="16" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+      <circle cx="178" cy="16" r="5" fill="#475569"/>
+      <text x="191" y="21" class="sans" font-size="12.5" font-weight="600" fill="#334155">导航与确认</text>
+
+      <rect x="294" y="0" width="122" height="32" rx="16" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+      <circle cx="312" cy="16" r="5" fill="#0D9488"/>
+      <text x="325" y="21" class="sans" font-size="12.5" font-weight="600" fill="#115E59">媒体与音量</text>
+
+      <rect x="428" y="0" width="148" height="32" rx="16" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+      <circle cx="446" cy="16" r="5" fill="#D97706"/>
+      <text x="459" y="21" class="sans" font-size="12.5" font-weight="600" fill="#92400E">系统与飞鼠模式</text>
+    </g>
+
+    <line x1="72" y1="128" x2="1728" y2="128" stroke="#DCE2EC" stroke-width="1"/>
+  </g>
+
+  <!-- Leader lines moved above remote shell for crisp continuous dot-to-card connections -->
+
+  <!-- ======================== REMOTE FRONT VIEW ======================== -->
+  <g id="remote-front" filter="url(#remoteShadow)">
+    <!-- Side volume bump peeking from right edge -->
+    <rect x="1020" y="280" width="12" height="120" rx="6" fill="#E2E7F0" stroke="#CBD4E1" stroke-width="1"/>
+    <line x1="1024" y1="340" x2="1032" y2="340" stroke="#B6C0D0" stroke-width="1"/>
+
+    <!-- Main Pill Body -->
+    <rect x="776" y="168" width="248" height="856" rx="124" fill="url(#remoteShell)" stroke="#D4DBE6" stroke-width="2"/>
+    <!-- Inner ceramic bevel highlight -->
+    <rect x="783" y="175" width="234" height="842" rx="117" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.85"/>
+
+    <!-- Top Circular D-Pad Ring -->
+    <circle cx="900" cy="308" r="102" fill="url(#dpadWell)" stroke="#D6DCE6" stroke-width="1.8"/>
+    <circle cx="900" cy="308" r="97" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.7"/>
+    <!-- Subtle directional chevrons -->
+    <path d="M892 233 L900 225 L908 233" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M892 383 L900 391 L908 383" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M825 300 L817 308 L825 316" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M975 300 L983 308 L975 316" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Center OK Button -->
+    <circle cx="900" cy="308" r="40" fill="url(#btnWhite)" stroke="#D1D8E4" stroke-width="1.8" filter="url(#btnShadow)"/>
+    <text x="900" y="313" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#64748B">OK</text>
+
+    <!-- ROW 1: Back (Left, MagicSpeak Highlight) & Voice Assistant (Right, Black, MagicSpeak Highlight) -->
+    <!-- Back button -->
+    <circle cx="846" cy="478" r="41" fill="none" stroke="#4F46E5" stroke-width="2.6" opacity="0.85" filter="url(#magicGlow)"/>
+    <circle cx="846" cy="478" r="37" fill="url(#btnWhite)" stroke="#C7D2FE" stroke-width="1.6" filter="url(#btnShadow)"/>
+    <path d="M858 478 H835 M843 470 L834 478 L843 486" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Voice Assistant BLACK button -->
+    <circle cx="954" cy="478" r="41" fill="none" stroke="#4F46E5" stroke-width="2.6" opacity="0.92" filter="url(#magicGlow)"/>
+    <circle cx="954" cy="478" r="37" fill="url(#btnBlack)" stroke="#0F172A" stroke-width="1.4" filter="url(#btnShadow)"/>
+    <!-- 4 Google Assistant Dots -->
+    <circle cx="944" cy="473" r="8.5" fill="#4285F4"/>
+    <circle cx="961" cy="477" r="4.8" fill="#EA4335"/>
+    <circle cx="961" cy="489" r="5.8" fill="#FBBC05"/>
+    <circle cx="969" cy="472" r="2.8" fill="#34A853"/>
+
+    <!-- ROW 2: Home (Left, MagicSpeak Highlight) & Mute (Right) -->
+    <!-- Home button -->
+    <circle cx="846" cy="600" r="41" fill="none" stroke="#4F46E5" stroke-width="2.6" opacity="0.85" filter="url(#magicGlow)"/>
+    <circle cx="846" cy="600" r="37" fill="url(#btnWhite)" stroke="#C7D2FE" stroke-width="1.6" filter="url(#btnShadow)"/>
+    <!-- Crisp House Icon -->
+    <path d="M834 600 L846 589 L858 600 V611 H850 V603 H842 V611 H834 Z" fill="#1E293B"/>
+
+    <!-- Mute button -->
+    <circle cx="954" cy="600" r="37" fill="url(#btnWhite)" stroke="#D1D8E4" stroke-width="1.6" filter="url(#btnShadow)"/>
+    <path d="M939 596 H944 L951 590 V610 L944 604 H939 Z" fill="#1E293B"/>
+    <path d="M957 595 L967 605 M967 595 L957 605" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- ROW 3: YouTube (Left) & NETFLIX (Right) -->
+    <circle cx="846" cy="722" r="37" fill="url(#btnWhite)" stroke="#D1D8E4" stroke-width="1.6" filter="url(#btnShadow)"/>
+    <text x="846" y="727" text-anchor="middle" class="sans" font-size="13.5" font-weight="800" fill="#1E293B" letter-spacing="-0.4">YouTube</text>
+
+    <circle cx="954" cy="722" r="37" fill="url(#btnWhite)" stroke="#D1D8E4" stroke-width="1.6" filter="url(#btnShadow)"/>
+    <text x="954" y="727" text-anchor="middle" class="sans" font-size="12.5" font-weight="800" fill="#1E293B" letter-spacing="0.4">NETFLIX</text>
+
+    <!-- ROW 4: Recessed Pill Island (Power + Mic/LED Slot + Input) -->
+    <rect x="812" y="814" width="176" height="60" rx="30" fill="#EDF0F6" stroke="#D5DCE7" stroke-width="1.4"/>
+
+    <!-- Power Button -->
+    <circle cx="846" cy="844" r="24" fill="url(#btnWhite)" stroke="#CFD6E3" stroke-width="1.4" filter="url(#btnShadow)"/>
+    <path d="M840.5 839 A8 8 0 1 0 851.5 839" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="846" y1="834.5" x2="846" y2="843" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Center Mic / LED Pinhole -->
+    <rect x="891" y="841" width="18" height="6" rx="3" fill="#334155"/>
+
+    <!-- Input / Source Button -->
+    <circle cx="954" cy="844" r="24" fill="url(#btnWhite)" stroke="#CFD6E3" stroke-width="1.4" filter="url(#btnShadow)"/>
+    <rect x="945" y="837" width="17" height="14" rx="2.5" fill="none" stroke="#1E293B" stroke-width="1.9"/>
+    <path d="M942 844 H954 M950.5 840.5 L954.5 844 L950.5 847.5" fill="none" stroke="#1E293B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Bottom Subtle Model Etching -->
+    <text x="900" y="966" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8" letter-spacing="1.4">G9N9N · 0x011B</text>
+  </g>
+
+  <!-- Right-Side Profile Zoom Inset for Volume Rocker -->
+  <g id="side-inset" filter="url(#cardShadow)">
+    <rect x="1064" y="254" width="92" height="172" rx="18" fill="#FFFFFF" stroke="#CCFBF1" stroke-width="1.6"/>
+    <!-- Curved side silhouette -->
+    <rect x="1088" y="270" width="38" height="122" rx="19" fill="url(#remoteShell)" stroke="#CBD5E1" stroke-width="1.5"/>
+    <!-- Volume Rocker -->
+    <rect x="1102" y="284" width="16" height="94" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+    <line x1="1102" y1="331" x2="1118" y2="331" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="1110" y="312" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#0F766E">+</text>
+    <text x="1110" y="357" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#0F766E">−</text>
+    <text x="1110" y="413" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#0F766E">右侧边键</text>
+  </g>
+
+  <!-- ======================== LEADER LINES (above shell, zero gaps) ======================== -->
+  <g id="leader-lines" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left Column -->
+    <line x1="556" y1="308" x2="800" y2="308" stroke="#64748B" stroke-width="2" stroke-dasharray="5 5"/>
+    <line x1="556" y1="478" x2="806" y2="478" stroke="#4F46E5" stroke-width="2.4"/>
+    <line x1="556" y1="600" x2="806" y2="600" stroke="#4F46E5" stroke-width="2.4"/>
+    <line x1="556" y1="722" x2="806" y2="722" stroke="#0D9488" stroke-width="2"/>
+    <line x1="556" y1="844" x2="818" y2="844" stroke="#D97706" stroke-width="2"/>
+
+    <!-- Right Column (OK exits upper-right of OK button to stay clear of top chevron) -->
+    <polyline points="928,280 950,206 1244,206" stroke="#475569" stroke-width="2"/>
+    <line x1="1032" y1="340" x2="1064" y2="340" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <line x1="1156" y1="340" x2="1244" y2="340" stroke="#0D9488" stroke-width="2"/>
+    <line x1="994" y1="478" x2="1244" y2="478" stroke="#4F46E5" stroke-width="2.4"/>
+    <line x1="994" y1="600" x2="1244" y2="600" stroke="#0D9488" stroke-width="2"/>
+    <line x1="994" y1="722" x2="1244" y2="722" stroke="#0D9488" stroke-width="2"/>
+    <line x1="982" y1="844" x2="1244" y2="844" stroke="#D97706" stroke-width="2"/>
+  </g>
+
+  <!-- Leader Anchor Dots on Remote Buttons -->
+  <g id="anchor-dots">
+    <circle cx="800" cy="308" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="806" cy="478" r="5.5" fill="#4F46E5" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="806" cy="600" r="5.5" fill="#4F46E5" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="806" cy="722" r="5" fill="#0D9488" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="818" cy="844" r="5" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+
+    <circle cx="928" cy="280" r="5" fill="#475569" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="1156" cy="340" r="5" fill="#0D9488" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="994" cy="478" r="5.5" fill="#4F46E5" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="994" cy="600" r="5" fill="#0D9488" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="994" cy="722" r="5" fill="#0D9488" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="982" cy="844" r="5" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+
+  <!-- Remote View Caption -->
+  <text x="900" y="1058" text-anchor="middle" class="sans" font-size="12.5" font-weight="500" fill="#64748B">正面视图 · 紫色光圈为 MagicSpeak 核心高频键</text>
+
+  <!-- ======================== LEFT CALLOUT CARDS ======================== -->
+  <g id="left-cards">
+    <!-- L1: D-Pad (cy=308) -->
+    <g transform="translate(72, 259)" filter="url(#cardShadow)">
+      <rect width="484" height="98" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <rect x="0" y="16" width="5" height="66" rx="2.5" fill="#475569"/>
+      <text x="22" y="32" class="sans" font-size="12.5" font-weight="600" fill="#64748B">方向环 · 上 / 下 / 左 / 右</text>
+      <text x="462" y="31" text-anchor="end" class="mono" font-size="11" fill="#94A3B8">0x0042–0x0045</text>
+      <text x="22" y="61" class="sans" font-size="18" font-weight="700" fill="#0F172A">方向键移动（按住连发）</text>
+      <rect x="366" y="42" width="96" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="414" y="60" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#334155">↑ ↓ ← →</text>
+      <text x="22" y="83" class="sans" font-size="12" fill="#64748B">飞鼠模式下：60fps 平滑加速移动鼠标光标</text>
+    </g>
+
+    <!-- L2: Back -> MagicSpeak 翻译输出 (cy=478) -->
+    <g transform="translate(72, 429)" filter="url(#cardShadow)">
+      <rect width="484" height="98" rx="16" fill="url(#cardMagic)" stroke="#818CF8" stroke-width="2"/>
+      <rect x="0" y="16" width="6" height="66" rx="3" fill="#4F46E5"/>
+      <rect x="22" y="16" width="54" height="20" rx="10" fill="#4F46E5"/>
+      <text x="49" y="30" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFFFFF">已更新</text>
+      <text x="84" y="31" class="sans" font-size="12.5" font-weight="600" fill="#4338CA">中排左上 · 返回键 (Back)</text>
+      <text x="462" y="30" text-anchor="end" class="mono" font-size="11" fill="#6366F1">0x0224</text>
+      <text x="22" y="61" class="sans" font-size="18.5" font-weight="700" fill="#1E1B4B">单击：MagicSpeak 翻译输出</text>
+      <rect x="358" y="42" width="104" height="26" rx="7" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.2"/>
+      <text x="410" y="60" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#3730A3">fn + 左⇧</text>
+      <text x="22" y="83" class="sans" font-size="12" fill="#475569">长按：<tspan class="mono-sb" fill="#334155">⎋ Esc</tspan> 取消听写 / 退弹窗（飞鼠模式右键）</text>
+    </g>
+
+    <!-- L3: Home -> Point & Speak + F3 Mission Control (cy=600) -->
+    <g transform="translate(72, 551)" filter="url(#cardShadow)">
+      <rect width="484" height="98" rx="16" fill="url(#cardMagic)" stroke="#818CF8" stroke-width="2"/>
+      <rect x="0" y="16" width="6" height="66" rx="3" fill="#4F46E5"/>
+      <rect x="22" y="16" width="54" height="20" rx="10" fill="#4F46E5"/>
+      <text x="49" y="30" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFFFFF">已更新</text>
+      <text x="84" y="31" class="sans" font-size="12.5" font-weight="600" fill="#4338CA">中排左二 · 主页键 (Home)</text>
+      <text x="462" y="30" text-anchor="end" class="mono" font-size="11" fill="#6366F1">0x0223</text>
+      <text x="22" y="61" class="sans" font-size="18.5" font-weight="700" fill="#1E1B4B">单击：指哪说哪 (Point &amp; Speak)</text>
+      <rect x="394" y="42" width="68" height="26" rx="7" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.2"/>
+      <text x="428" y="60" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#3730A3">⌥ + A</text>
+      <text x="22" y="83" class="sans" font-size="12" fill="#475569">长按：<tspan class="mono-sb" fill="#334155">⌃↑</tspan> 调度中心 · 类苹果 F3（可选改 F11 显示桌面）</text>
+    </g>
+
+    <!-- L4: YouTube (cy=722) -->
+    <g transform="translate(72, 673)" filter="url(#cardShadow)">
+      <rect width="484" height="98" rx="16" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.4"/>
+      <rect x="0" y="16" width="5" height="66" rx="2.5" fill="#0D9488"/>
+      <text x="22" y="32" class="sans" font-size="12.5" font-weight="600" fill="#0F766E">下排左 · YouTube 键</text>
+      <text x="462" y="31" text-anchor="end" class="mono" font-size="11" fill="#94A3B8">0x0077</text>
+      <text x="22" y="61" class="sans" font-size="18" font-weight="700" fill="#0F172A">单击：播放 / 暂停</text>
+      <rect x="382" y="42" width="80" height="26" rx="7" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+      <text x="422" y="60" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#115E59">媒体控制</text>
+      <text x="22" y="83" class="sans" font-size="12" fill="#64748B">长按：上一曲（Previous Track）</text>
+    </g>
+
+    <!-- L5: Power (cy=844) -->
+    <g transform="translate(72, 795)" filter="url(#cardShadow)">
+      <rect width="484" height="98" rx="16" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+      <rect x="0" y="16" width="5" height="66" rx="2.5" fill="#D97706"/>
+      <text x="22" y="32" class="sans" font-size="12.5" font-weight="600" fill="#B45309">底部左 · 电源键 (Power)</text>
+      <text x="462" y="31" text-anchor="end" class="mono" font-size="11" fill="#94A3B8">0x019E</text>
+      <text x="22" y="61" class="sans" font-size="18" font-weight="700" fill="#0F172A">单击：关闭显示器（防误锁）</text>
+      <rect x="394" y="42" width="68" height="26" rx="7" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+      <text x="428" y="60" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#92400E">熄屏</text>
+      <text x="22" y="83" class="sans" font-size="12" fill="#64748B">长按：<tspan class="mono-sb" fill="#334155">⌃⌘Q</tspan> 锁定屏幕</text>
+    </g>
+  </g>
+
+  <!-- ======================== RIGHT CALLOUT CARDS ======================== -->
+  <g id="right-cards">
+    <!-- R0: OK (cy=206) -->
+    <g transform="translate(1244, 157)" filter="url(#cardShadow)">
+      <rect width="484" height="98" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <rect x="479" y="16" width="5" height="66" rx="2.5" fill="#475569"/>
+      <text x="22" y="32" class="sans" font-size="12.5" font-weight="600" fill="#64748B">圆环正中 · 确认键 (OK)</text>
+      <text x="462" y="31" text-anchor="end" class="mono" font-size="11" fill="#94A3B8">0x0041</text>
+      <text x="22" y="61" class="sans" font-size="18" font-weight="700" fill="#0F172A">单击：回车确认 / 审批同意</text>
+      <rect x="374" y="42" width="88" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="418" y="60" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#334155">↩ Return</text>
+      <text x="22" y="83" class="sans" font-size="12" fill="#64748B">长按：<tspan class="mono-sb" fill="#334155">⌘↩</tspan> 强制发送（飞鼠模式下为鼠标左键）</text>
+    </g>
+
+    <!-- R1: Side Volume Rocker (cy=340) -->
+    <g transform="translate(1244, 291)" filter="url(#cardShadow)">
+      <rect width="484" height="98" rx="16" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.4"/>
+      <rect x="479" y="16" width="5" height="66" rx="2.5" fill="#0D9488"/>
+      <text x="22" y="32" class="sans" font-size="12.5" font-weight="600" fill="#0F766E">右侧边 · 音量加 / 减</text>
+      <text x="462" y="31" text-anchor="end" class="mono" font-size="11" fill="#94A3B8">0x00E9 / 0x00EA</text>
+      <text x="22" y="61" class="sans" font-size="18" font-weight="700" fill="#0F172A">系统音量 + / −（按住连发）</text>
+      <rect x="386" y="42" width="76" height="26" rx="7" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+      <text x="424" y="60" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#115E59">VOL ±</text>
+      <text x="22" y="83" class="sans" font-size="12" fill="#64748B">飞鼠模式下：自动切换为鼠标滚轮上 / 下滚动</text>
+    </g>
+
+    <!-- R2: Voice Assistant Black Button -> MagicSpeak Fn (cy=478) -->
+    <g transform="translate(1244, 429)" filter="url(#cardShadow)">
+      <rect width="484" height="98" rx="16" fill="url(#cardMagic)" stroke="#4F46E5" stroke-width="2.2"/>
+      <rect x="478" y="16" width="6" height="66" rx="3" fill="#4F46E5"/>
+      <rect x="22" y="16" width="54" height="20" rx="10" fill="#14161A"/>
+      <text x="49" y="30" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFFFFF">黑圆键</text>
+      <text x="84" y="31" class="sans" font-size="12.5" font-weight="600" fill="#4338CA">中排右上 · 语音键 (Assistant)</text>
+      <text x="462" y="30" text-anchor="end" class="mono" font-size="11" fill="#6366F1">ATVV</text>
+      <text x="22" y="61" class="sans" font-size="18.5" font-weight="700" fill="#1E1B4B">单击：MagicSpeak 语音听写</text>
+      <rect x="394" y="42" width="68" height="26" rx="7" fill="#4F46E5"/>
+      <text x="428" y="60" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#FFFFFF">fn</text>
+      <text x="22" y="83" class="sans" font-size="12" fill="#475569">按一下开麦、再按停 · 自动桥接至 <tspan class="mono-sb" fill="#3730A3">Skylance Remote Mic</tspan></text>
+    </g>
+
+    <!-- R3: Mute (cy=600) -->
+    <g transform="translate(1244, 551)" filter="url(#cardShadow)">
+      <rect width="484" height="98" rx="16" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.4"/>
+      <rect x="479" y="16" width="5" height="66" rx="2.5" fill="#0D9488"/>
+      <text x="22" y="32" class="sans" font-size="12.5" font-weight="600" fill="#0F766E">中排右二 · 静音键 (Mute)</text>
+      <text x="462" y="31" text-anchor="end" class="mono" font-size="11" fill="#94A3B8">0x00E2</text>
+      <text x="22" y="61" class="sans" font-size="18" font-weight="700" fill="#0F172A">单击：系统静音切换</text>
+      <rect x="386" y="42" width="76" height="26" rx="7" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+      <text x="424" y="60" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#115E59">MUTE</text>
+      <text x="22" y="83" class="sans" font-size="12" fill="#64748B">长按：<tspan class="mono-sb" fill="#334155">⌘Tab</tspan> 切换上一个应用（单手切窗口）</text>
+    </g>
+
+    <!-- R4: Netflix (cy=722) -->
+    <g transform="translate(1244, 673)" filter="url(#cardShadow)">
+      <rect width="484" height="98" rx="16" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.4"/>
+      <rect x="479" y="16" width="5" height="66" rx="2.5" fill="#0D9488"/>
+      <text x="22" y="32" class="sans" font-size="12.5" font-weight="600" fill="#0F766E">下排右 · Netflix 键</text>
+      <text x="462" y="31" text-anchor="end" class="mono" font-size="11" fill="#94A3B8">0x0078</text>
+      <text x="22" y="61" class="sans" font-size="18" font-weight="700" fill="#0F172A">单击：下一曲</text>
+      <rect x="382" y="42" width="80" height="26" rx="7" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+      <text x="422" y="60" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#115E59">媒体控制</text>
+      <text x="22" y="83" class="sans" font-size="12" fill="#64748B">长按：<tspan class="mono-sb" fill="#334155">⌘Z</tspan> 撤销误输入 / 上一步操作</text>
+    </g>
+
+    <!-- R5: Input (cy=844) -->
+    <g transform="translate(1244, 795)" filter="url(#cardShadow)">
+      <rect width="484" height="98" rx="16" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+      <rect x="479" y="16" width="5" height="66" rx="2.5" fill="#D97706"/>
+      <text x="22" y="32" class="sans" font-size="12.5" font-weight="600" fill="#B45309">底部右 · 信号源键 (Input)</text>
+      <text x="462" y="31" text-anchor="end" class="mono" font-size="11" fill="#94A3B8">0x0189</text>
+      <text x="22" y="61" class="sans" font-size="18" font-weight="700" fill="#0F172A">单击：切换飞鼠模式</text>
+      <rect x="382" y="42" width="80" height="26" rx="7" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+      <text x="422" y="60" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#92400E">飞鼠开关</text>
+      <text x="22" y="83" class="sans" font-size="12" fill="#64748B">长按：<tspan class="mono-sb" fill="#334155">⇧⌘4</tspan> 区域截图</text>
+    </g>
+  </g>
+
+  <!-- ======================== BOTTOM SUMMARY BAR ======================== -->
+  <g id="footer" transform="translate(72, 1086)">
+    <rect width="1656" height="46" rx="12" fill="#FFFFFF" stroke="#DCE2EC" stroke-width="1"/>
+    <circle cx="24" cy="23" r="4.5" fill="#4F46E5"/>
+    <text x="38" y="28" class="sans" font-size="13" font-weight="600" fill="#1E293B">MagicSpeak 三剑客：</text>
+    <text x="172" y="28" class="sans" font-size="13" fill="#475569">黑键 = <tspan class="mono-b" fill="#4F46E5">fn</tspan> 听写   ·   返回键 = <tspan class="mono-b" fill="#4F46E5">fn+左⇧</tspan> 翻译（联动开麦）   ·   主页键 = <tspan class="mono-b" fill="#4F46E5">⌥A</tspan> 指哪说哪（长按 F3 调度中心）</text>
+    <text x="1634" y="28" text-anchor="end" class="mono" font-size="11.5" fill="#64748B">ChromecastRemote · Skylance Remote Mic · 2026-12-08</text>
+  </g>
+</svg>

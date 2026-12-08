@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgA" x1="120" y1="80" x2="900" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#252C7A"/>
+      <stop offset="48%" stop-color="#4A52DC"/>
+      <stop offset="100%" stop-color="#6B74F7"/>
+    </linearGradient>
+    <radialGradient id="auraMintA" cx="775" cy="235" r="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5BE0C2" stop-opacity="0.48"/>
+      <stop offset="52%" stop-color="#5BE0C2" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#5BE0C2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auraBottomA" cx="260" cy="870" r="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171B52" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#171B52" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rimA" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.56"/>
+      <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0C1038" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="bodyA" x1="350" y1="180" x2="670" y2="844" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="56%" stop-color="#F2F5FC"/>
+      <stop offset="100%" stop-color="#D7DFF1"/>
+    </linearGradient>
+    <linearGradient id="bodyEdgeA" x1="510" y1="180" x2="510" y2="844" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#B0BCD9" stop-opacity="0.92"/>
+    </linearGradient>
+    <radialGradient id="dpadWellA" cx="510" cy="348" r="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D0D9EE"/>
+      <stop offset="68%" stop-color="#E1E8F7"/>
+      <stop offset="100%" stop-color="#BFCBE6"/>
+    </radialGradient>
+    <linearGradient id="okDomeA" x1="468" y1="296" x2="552" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F6"/>
+    </linearGradient>
+    <linearGradient id="voiceBtnA" x1="524" y1="464" x2="594" y2="534" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#272F73"/>
+      <stop offset="100%" stop-color="#14183F"/>
+    </linearGradient>
+    <radialGradient id="voiceGlowA" cx="559" cy="498" r="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5BE0C2" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#5BE0C2" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#5BE0C2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="btnLightA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2E8F5"/>
+      <stop offset="100%" stop-color="#CDD6EC"/>
+    </linearGradient>
+    <filter id="tileShadowA" x="-12%" y="-10%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#101438" flood-opacity="0.34"/>
+    </filter>
+    <filter id="remoteShadowA" x="-30%" y="-15%" width="160%" height="140%">
+      <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#101445" flood-opacity="0.48"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#101445" flood-opacity="0.24"/>
+    </filter>
+    <clipPath id="clipA">
+      <rect x="100" y="100" width="824" height="824" rx="185" ry="185"/>
+    </clipPath>
+    <clipPath id="clipBodyA">
+      <rect x="364" y="180" width="292" height="664" rx="146" ry="146"/>
+    </clipPath>
+  </defs>
+
+  <rect x="100" y="100" width="824" height="824" rx="185" ry="185" fill="url(#bgA)" filter="url(#tileShadowA)"/>
+  <g clip-path="url(#clipA)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#auraMintA)"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#auraBottomA)"/>
+    <path d="M 684 404 A 154 154 0 0 1 684 592" fill="none" stroke="#5BE0C2" stroke-width="20" stroke-linecap="round" opacity="0.56"/>
+    <path d="M 748 352 A 234 234 0 0 1 748 644" fill="none" stroke="#B6F4E5" stroke-width="16" stroke-linecap="round" opacity="0.28"/>
+    <path d="M 316 426 A 150 150 0 0 0 316 570" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" opacity="0.14"/>
+  </g>
+  <rect x="102" y="102" width="820" height="820" rx="183" ry="183" fill="none" stroke="url(#rimA)" stroke-width="4"/>
+
+  <g transform="translate(-20, 0)" filter="url(#remoteShadowA)">
+    <!-- Right-side volume rocker -->
+    <rect x="642" y="344" width="24" height="118" rx="12" fill="#D9E1F2" stroke="#FFFFFF" stroke-width="2.5"/>
+    <!-- Pebble chassis -->
+    <rect x="364" y="180" width="292" height="664" rx="146" ry="146" fill="url(#bodyA)" stroke="url(#bodyEdgeA)" stroke-width="5"/>
+    <rect x="373" y="189" width="274" height="646" rx="137" ry="137" fill="none" stroke="#FFFFFF" stroke-width="3.5" opacity="0.78"/>
+
+    <!-- Clipped subtle ceramic mint glow behind voice key -->
+    <g clip-path="url(#clipBodyA)">
+      <circle cx="559" cy="498" r="78" fill="url(#voiceGlowA)"/>
+    </g>
+
+    <!-- Upper Circular D-Pad Dish -->
+    <circle cx="510" cy="336" r="106" fill="url(#dpadWellA)" stroke="#BAC6E4" stroke-width="3.5"/>
+    <rect x="504.5" y="245" width="11" height="20" rx="5.5" fill="#8C9AC0"/>
+    <rect x="504.5" y="407" width="11" height="20" rx="5.5" fill="#8C9AC0"/>
+    <rect x="419" y="330.5" width="20" height="11" rx="5.5" fill="#8C9AC0"/>
+    <rect x="581" y="330.5" width="20" height="11" rx="5.5" fill="#8C9AC0"/>
+    <!-- Raised Center OK Button -->
+    <circle cx="510" cy="336" r="47" fill="url(#okDomeA)" stroke="#B7C4E2" stroke-width="3.5"/>
+    <circle cx="510" cy="336" r="11" fill="#4E56DF" opacity="0.28"/>
+
+    <!-- Row 1: Back + Signature Voice Assistant Key -->
+    <circle cx="461" cy="498" r="34" fill="url(#btnLightA)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <path d="M 470 498 H 452 M 459 490.5 L 451.5 498 L 459 505.5" fill="none" stroke="#536085" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <circle cx="559" cy="498" r="37" fill="url(#voiceBtnA)" stroke="#5BE0C2" stroke-width="4"/>
+    <rect x="552.5" y="483" width="13" height="20" rx="6.5" fill="#5BE0C2"/>
+    <path d="M 546 500 A 13 13 0 0 0 572 500 M 559 513 V 519" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round"/>
+
+    <!-- Row 2: Home + Mute -->
+    <circle cx="461" cy="592" r="32" fill="url(#btnLightA)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <path d="M 451 592.5 L 461 584 L 471 592.5 V 601 H 451 Z" fill="none" stroke="#6B789B" stroke-width="3.6" stroke-linejoin="round"/>
+    <circle cx="559" cy="592" r="32" fill="url(#btnLightA)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <path d="M 550 589 H 555 L 561 584 V 600 L 555 595 H 550 Z M 565.5 588 L 570.5 596 M 570.5 588 L 565.5 596" fill="none" stroke="#6B789B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Row 3: Clean tactile geometric app pills -->
+    <rect x="419" y="656" width="80" height="46" rx="23" fill="#DFE6F4" stroke="#FFFFFF" stroke-width="2.5"/>
+    <rect x="521" y="656" width="80" height="46" rx="23" fill="#DFE6F4" stroke="#FFFFFF" stroke-width="2.5"/>
+    <rect x="444" y="675" width="30" height="8" rx="4" fill="#92A0C2"/>
+    <rect x="546" y="675" width="30" height="8" rx="4" fill="#92A0C2"/>
+
+    <!-- Row 4: Power + Input -->
+    <circle cx="466" cy="754" r="23" fill="#CFD8ED" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="554" cy="754" r="23" fill="#CFD8ED" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="510" cy="804" r="7" fill="#5BE0C2"/>
+  </g>
+</svg>

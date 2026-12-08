@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChromecastRemote — macOS 原生 Chromecast 遥控器映射与虚拟麦克风</title>
+  <meta name="description" content="开源免费、经 Apple 公证的 macOS 原生菜单栏工具：将 Chromecast / Google TV 蓝牙遥控器（G9N9N）变为 15 键快捷键控制器、60 Hz 飞鼠与无线语音听写麦克风，内置零依赖自研虚拟声卡驱动。">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05060a">
+  <link rel="canonical" href="https://chromecastremote.pages.dev/zh/">
+  <link rel="alternate" hreflang="en" href="https://chromecastremote.pages.dev/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://chromecastremote.pages.dev/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://chromecastremote.pages.dev/">
+  <link rel="icon" type="image/png" href="/assets/icon.png">
+  <link rel="apple-touch-icon" href="/assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ChromecastRemote">
+  <meta property="og:title" content="ChromecastRemote — 把电视遥控器变成 Mac 桌面效率神器">
+  <meta property="og:description" content="15 键自由映射、60 Hz 飞鼠、ATVV 语音键，内置 80 KB 自研 CoreAudio 虚拟麦克风驱动。MIT 开源 · Apple 公证。">
+  <meta property="og:image" content="https://chromecastremote.pages.dev/assets/icon.png">
+  <link rel="stylesheet" href="/assets/style.css?v=1">
+</head>
+<body>
+  <header class="nav" id="top">
+    <div class="nav-capsule">
+      <a class="brand" href="#hero">
+        <img src="/assets/icon.png" width="30" height="30" alt="ChromecastRemote 图标">
+        <span>ChromecastRemote</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#showcase">界面预览</a>
+        <a href="#features">核心能力</a>
+        <a href="#driver">自研虚拟麦</a>
+        <a href="#hardware">硬件兼容</a>
+        <a href="#faq">常见问题</a>
+        <a href="#download">下载</a>
+      </nav>
+      <div class="nav-end">
+        <nav class="lang-switch" aria-label="语言切换">
+          <a href="/" lang="en">EN</a>
+          <a href="/zh/" lang="zh-Hans" aria-current="page">中文</a>
+        </nav>
+        <a class="nav-gh" href="https://github.com/wherexml/ChromecastRemote" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="打开菜单">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="nav-panel" id="nav-panel" hidden aria-label="移动端菜单">
+      <a href="#showcase">界面预览</a>
+      <a href="#features">核心能力</a>
+      <a href="#driver">自研虚拟麦</a>
+      <a href="#hardware">硬件兼容</a>
+      <a href="#faq">常见问题</a>
+      <a href="#download">下载</a>
+      <a href="https://github.com/wherexml/ChromecastRemote" target="_blank" rel="noopener">GitHub 开源仓库 ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <canvas id="hero-field" class="field" aria-hidden="true"></canvas>
+      <div class="hero-halo" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-badge">
+          <span class="dot" aria-hidden="true"></span>
+          <span>MIT 开源 · Developer ID 签名 · Apple 已公证</span>
+        </div>
+        <div>
+          <span class="hero-icon-wrap">
+            <img src="/assets/icon.png" width="92" height="92" alt="ChromecastRemote 应用图标">
+          </span>
+        </div>
+        <h1>一只口袋遥控器，<span class="hero-accent">掌控整台 Mac</span></h1>
+        <p class="hero-lede">
+          将 Google TV / Chromecast 蓝牙遥控器（G9N9N）变成原生 macOS 快捷键面板、60 Hz 方向键飞鼠与无线语音听写麦克风——并直接内置零依赖自研 CoreAudio 虚拟声卡驱动。
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-glow" data-dl-primary href="/downloads/ChromecastRemote-1.0.0-arm64.dmg" download="ChromecastRemote-1.0.0-arm64.dmg">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c.03 3.03 2.66 4.04 2.69 4.05-.02.07-.42 1.44-1.39 2.85-.84 1.22-1.71 2.44-3.08 2.47-1.34.03-1.78-.8-3.32-.8-1.54 0-2.02.77-3.29.83-1.32.05-2.32-1.32-3.17-2.54-1.73-2.5-3.05-7.07-1.28-10.16.88-1.53 2.45-2.5 4.15-2.53 1.3-.03 2.52.88 3.31.88.79 0 2.27-1.09 3.82-.93.65.03 2.5.26 3.69 2.01-.1.06-2.2 1.28-2.13 3.87ZM14.5 5.02c.7-.85 1.17-2.03 1.04-3.21-1.01.04-2.24.67-2.96 1.52-.65.75-1.22 1.95-1.07 3.1 1.13.09 2.28-.57 2.99-1.41Z"/></svg>
+            <span>下载 macOS 版</span>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/wherexml/ChromecastRemote" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>GitHub 源码</span>
+          </a>
+        </div>
+        <p class="hero-fine">
+          <strong data-release-version>v1.0.0</strong> · <span data-release-size>4.1 MB DMG</span> · Apple silicon · macOS 14.0+ · 已内置 <span class="mono">SkylanceVirtualMic.driver</span>
+        </p>
+
+        <figure class="hero-stage">
+          <div class="hero-stage-inner">
+            <img src="/assets/mainwindow-overview.png" alt="ChromecastRemote macOS 交互式键位总览主窗口">
+          </div>
+          <div class="hero-stage-pills">
+            <span class="stage-pill"><i></i>液态玻璃 4 页原生应用</span>
+            <span class="stage-pill"><i class="mint"></i>覆盖 0x0110 与 0x011B 短报文批次</span>
+            <span class="stage-pill"><i class="purple"></i>内置 80 KB MIT 自研虚拟声卡</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="showcase">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Interface</p>
+            <h2>宛如系统自带的原生质感</h2>
+            <p>纯 SwiftUI 与 CoreGraphics 构建，无 Electron 臃肿依赖。以下全部为正式应用 2× Retina 实机渲染画面。</p>
+          </div>
+          <div class="showcase-tabs" role="tablist" aria-label="界面切换">
+            <button class="tab-btn" role="tab" aria-selected="true" data-tab="popover">控制中心弹窗</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="menubar">五态菜单栏图标</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="driver">声卡与驱动管理</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="keymap">高清键位速查图</button>
+          </div>
+        </div>
+
+        <div class="showcase-card">
+          <div class="showcase-panel is-active" data-panel="popover">
+            <div class="showcase-bar">
+              <div>
+                <h3>2×2 Bento 触感磁贴弹窗</h3>
+                <p>实时逐键亮灯的缩微 G9N9N 遥控器、菜单栏直切 5 套预设、内嵌实时电平条，以及可折叠「速查图 / 实时信号」双抽屉。</p>
+              </div>
+              <div class="mode-toggle" data-toggle-group data-target-img="img-popover">
+                <button type="button" aria-pressed="true" data-src="/assets/popover-dark.png">深色</button>
+                <button type="button" aria-pressed="false" data-src="/assets/popover-light.png">浅色</button>
+              </div>
+            </div>
+            <div class="showcase-media">
+              <img id="img-popover" src="/assets/popover-dark.png" alt="ChromecastRemote 控制中心菜单栏弹窗深色效果">
+            </div>
+          </div>
+
+          <div class="showcase-panel" data-panel="menubar">
+            <div class="showcase-bar">
+              <div>
+                <h3>专属五态矢量菜单栏图标</h3>
+                <p>20×18 pt CoreGraphics 矢量实时绘制，在 1×/2×/3× Retina 与浅/深色系统菜单栏下清晰锐利，一眼分辨连接、收音、飞鼠与暂停状态。</p>
+              </div>
+            </div>
+            <div class="showcase-media">
+              <img src="/assets/menubar-states.png" alt="Chromecast G9N9N 五态自定义菜单栏图标">
+            </div>
+          </div>
+
+          <div class="showcase-panel" data-panel="driver">
+            <div class="showcase-bar">
+              <div>
+                <h3>一键安装 / 卸载内置虚拟麦</h3>
+                <p>通过原生 Touch ID / 管理员授权一键启用 MIT 协议的 <span class="mono">SkylanceVirtualMic.driver</span>，同时兼容你已有的 BlackHole 2ch。</p>
+              </div>
+              <div class="mode-toggle" data-toggle-group data-target-img="img-driver">
+                <button type="button" aria-pressed="true" data-src="/assets/settings-driver-dark.png">自研驱动就绪</button>
+                <button type="button" aria-pressed="false" data-src="/assets/settings-driver-light.png">兼容模式</button>
+              </div>
+            </div>
+            <div class="showcase-media">
+              <img id="img-driver" src="/assets/settings-driver-dark.png" alt="设置页麦克风与声卡管理">
+            </div>
+          </div>
+
+          <div class="showcase-panel" data-panel="keymap">
+            <div class="showcase-bar">
+              <div>
+                <h3>内置高清键位速查图</h3>
+                <p>随安装包附带矢量 SVG 与 2400×1547 高清 PNG，随时预览或导出打印。</p>
+              </div>
+            </div>
+            <div class="showcase-media">
+              <img src="/assets/keymap-guide.png" alt="G9N9N 遥控器中文按键速查图">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Capabilities</p>
+            <h2>针对真实遥控器批次逐一打磨</h2>
+          </div>
+        </div>
+        <div class="bento-grid">
+          <article class="bento-card">
+            <span class="bento-icon"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M7.5 12a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
+            <h3>三通道全键采集</h3>
+            <p>融合 CoreBluetooth ATVV、原生 IOHID 与无正则 <span class="mono">BTLEServer</span> 日志扫描器，无论原厂 <span class="mono">0x0110</span> 还是珠海杰理 <span class="mono">0x011B</span> 短包批次，15 颗按键全部可用。</p>
+            <div class="bento-mini"><span class="chip accent">ATVV</span><span class="chip">IOHID</span><span class="chip cyan">BTLEServer</span></div>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-icon"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4.5M8.5 21.5h7"/></svg></span>
+            <h3>内置 ADPCM 语音桥接</h3>
+            <p>标准 1992 IMA-ADPCM 8/16 kHz 解码，支持高低半字节序切换、自定义增益，以及跨包相位连续线性重采样直推 CoreAudio。</p>
+            <div class="bento-mini"><span class="chip mint">127.9 dB SNR</span><span class="chip">16k → 48k Hz</span></div>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-icon"><svg viewBox="0 0 24 24"><path d="M12 3v4m0 10v4M3 12h4m10 0h4"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <h3>无橙点智能切麦</h3>
+            <p>仅在开麦期间切换系统默认输入；基于 macOS 14.2+ Process Object API 感知外部录音结束自动停麦（无需麦克风权限、无常驻橙点），结束自动回退桌面麦。</p>
+            <div class="bento-mini"><span class="chip accent">自动切麦</span><span class="chip">停录自动停麦</span></div>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-icon"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-6.5 1.5L10 20 5 3z"/></svg></span>
+            <h3>60 Hz 加速飞鼠</h3>
+            <p>一键将方向键切换为桌面光标：平滑加速曲线、<span class="mono">1/√2</span> 对角线速度归一、OK 左键、返回右键、侧边音量键上下滚动。</p>
+            <div class="bento-mini"><span class="chip mint">60 Hz</span><span class="chip">对角线归一</span></div>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h2m3 0h2m3 0h0M7 14h10"/></svg></span>
+            <h3>单击、长按与修饰键组合</h3>
+            <p>支持快捷键、区分左右的设备掩码组合（如 <span class="mono">fn + 左⇧</span>）、双击修饰键、媒体键、系统动作、代理对安全 UTF-16 文本输入、Shell 命令与打开应用。</p>
+            <div class="bento-mini"><span class="chip cyan">fn + 左⇧</span><span class="chip">5 套方案</span><span class="chip">35 项预设</span></div>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <h3>防卡键与 60s 自动续流</h3>
+            <p>按下态松开报文无配对 dispatch 亦始终放行，搭配 60 秒安全超时防断连卡键；并在 <span class="mono">0x011B</span> 到达 54 秒时主动分段续流绕过硬件断流。</p>
+            <div class="bento-mini"><span class="chip">54s 续流</span><span class="chip">防卡键</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="metrics">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <p class="stat-val">0</p>
+            <p class="stat-lbl">第三方 Swift / C 依赖，仅链接 Apple 官方系统框架</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-val">80<small>KB</small></p>
+            <p class="stat-lbl">随包内置纯 C11 <span class="mono">AudioServerPlugIn</span> 虚拟麦驱动</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-val">57<small>/57</small></p>
+            <p class="stat-lbl">自动化测试通过（Swift + C 宿主 + ASan/UBSan/TSan）</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-val">15</p>
+            <p class="stat-lbl">颗实体按键均可独立配置单击与长按动作</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="driver">
+      <div class="container">
+        <div class="driver-split">
+          <div>
+            <p class="kicker">SkylanceVirtualMic.driver</p>
+            <h2 style="margin:0 0 12px;font-size:clamp(26px,3.3vw,36px);letter-spacing:-0.03em;line-height:1.15;">内置自研虚拟麦驱动，无需额外装 BlackHole</h2>
+            <p style="margin:0;color:var(--mute);font-size:15px;">严格依据 Apple 公开 <span class="mono">CoreAudio/AudioServerPlugIn.h</span> 洁净室编写的纯 C11 用户态驱动，MIT 开源，无 GPL 捆绑顾虑。</p>
+            <ul class="driver-list">
+              <li><strong>绝不误切扬声器：</strong>输出端强制 <span class="mono">CanBeDefaultDevice = 0</span>，macOS 不会把音乐或提示音路由进虚拟麦。</li>
+              <li><strong>无锁实时音频路径：</strong>128 KB 静态 64 位原子立体声环形缓冲，RT 回调零锁、零 <span class="mono">malloc</span>、零日志 IO。</li>
+              <li><strong>三消毒器全绿通过：</strong>15/15 宿主测试在 Release <span class="mono">-Werror</span>、ASan、UBSan 与 ThreadSanitizer 下零竞争通过。</li>
+              <li><strong>停写即静音：</strong>写端停止立即补零，绝不循环重放环形缓冲中的陈旧声音。</li>
+              <li><strong>平滑向后兼容：</strong>若本机已装 <span class="mono">BlackHole 2ch</span> 可继续无缝使用，随时一键切换自研驱动。</li>
+            </ul>
+          </div>
+          <div class="driver-shot">
+            <img src="/assets/settings-driver-dark.png" alt="Skylance Remote Mic 在设置页已就绪">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="hardware">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Hardware Compatibility</p>
+            <h2>兼容原厂与主流第三方批次</h2>
+            <p>在 macOS「系统设置 → 蓝牙」中配对遥控器（<span class="mono">VID 0x18D1 / PID 0x9450</span>）：同时长按 <strong>返回 + 主页</strong> 直到指示灯闪烁即可进入配对。</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="compat">
+            <thead>
+              <tr>
+                <th>遥控器批次</th>
+                <th>HID 版本 / 固件</th>
+                <th>语音键与收音 (ATVV)</th>
+                <th>14 颗普通键</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Google 原厂 G9N9N</strong></td>
+                <td class="mono">0x0110 · 26.2</td>
+                <td><span class="chip mint">原生 BLE</span></td>
+                <td><span class="chip mint">原生 IOHID</span></td>
+                <td>无需描述文件，开箱即用</td>
+              </tr>
+              <tr>
+                <td><strong>Google 新版固件 G9N9N</strong></td>
+                <td class="mono">26.0 / 26.7</td>
+                <td><span class="chip mint">原生 BLE</span></td>
+                <td><span class="chip cyan">日志描述文件</span></td>
+                <td>自动解码 1 字节 Report ID 1 索引表</td>
+              </tr>
+              <tr>
+                <td><strong>兼容批次（<span class="mono">zhuhai_jieli</span>）</strong></td>
+                <td class="mono">0x011B · 0.0.1</td>
+                <td><span class="chip mint">原生 BLE</span></td>
+                <td><span class="chip cyan">日志描述文件</span></td>
+                <td>2 字节小端短报文 + 54s 自动分段续流</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">FAQ</p>
+            <h2>常见问题</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>下载后需要终端敲命令绕过「已损坏」提示吗？</summary>
+            <div class="faq-body"><p>不需要。正式 DMG 已使用 Skylance LLC 的 Developer ID Application 证书开启 Hardened Runtime 签名，并通过 Apple 官方公证，同时对 <code>.dmg</code> 与内部 <code>.app</code>（含 <code>SkylanceVirtualMic.driver</code>）完成装票，直接拖入「应用程序」即可双击运行。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>还需要自己单独安装 BlackHole 吗？</summary>
+            <div class="faq-body"><p>不需要。安装包已内置仅 80 KB 的 MIT 开源驱动 <code>SkylanceVirtualMic.driver</code>，在应用内点击 <strong>一键安装</strong> 并通过 Touch ID / 管理员密码授权即可启用 <code>Skylance Remote Mic</code>。如你已装 <code>BlackHole 2ch</code> 也可继续在兼容模式下使用。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>为什么 0x011B / 26.7 批次需要可选的蓝牙日志描述文件？</summary>
+            <div class="faq-body"><p>这些固件发送的 HID 报文比描述符声明的长度更短，macOS 会在到达 <code>IOHIDDevice</code> 前直接丢弃。安装内置的 <code>ChromecastRemote-BluetoothLogging.mobileconfig</code> 仅对 <code>com.apple.bluetooth</code> 子系统开启内存 Debug 日志（不开全局私有日志、不强制落盘），即可实时恢复全部 14 颗普通键，随时可在「设备管理」移除。语音键与收音始终无需描述文件。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>支持搭配 MagicSpeak 等语音听写软件使用吗？</summary>
+            <div class="faq-body"><p>完美支持。任意通过快捷键（如 <code>fn</code>、<code>fn + 左⇧</code>、双击 <code>⌥ Option</code>）触发并读取系统默认麦克风的语音工具（MagicSpeak、系统听写、Wispr Flow、Superwhisper 等）均可开箱联动，且内置「单击切换」与「按住说话 (PTT)」预设方案。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>按键配置保存在哪里？会联网上传数据吗？</summary>
+            <div class="faq-body"><p>完全本地离线运行，零联网请求、零埋点遥测。所有配置均保存在 <code>~/Library/Application Support/ChromecastRemote/mappings.json</code>（如存在旧版 <code>ChromecastRemoteBar</code> 配置会自动复制迁移）。</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="download">
+      <div class="download-band">
+        <p class="kicker">Free &amp; Open Source</p>
+        <h2>立即下载 ChromecastRemote</h2>
+        <p class="sub">Developer ID 正式签名 · Apple 官方公证 · MIT 协议开源。拖入「应用程序」一分钟即可上手。</p>
+        <div class="cta-row">
+          <a class="btn btn-glow" data-dl-primary href="/downloads/ChromecastRemote-1.0.0-arm64.dmg" download="ChromecastRemote-1.0.0-arm64.dmg">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+            <span>下载 DMG (<span data-release-version>v1.0.0</span>)</span>
+          </a>
+          <a class="btn btn-secondary" data-dl-github href="https://github.com/wherexml/ChromecastRemote/releases/latest" target="_blank" rel="noopener">
+            <span>GitHub Release 备用镜像 ↗</span>
+          </a>
+        </div>
+        <p class="hero-fine">Apple silicon (M1–M6) · macOS 14.0+ · <span data-release-size>4.1 MB DMG</span></p>
+        <div class="sha-bar">
+          <span class="mono">SHA-256</span>
+          <code class="mono" data-release-sha>3e8da503cab0261cce828124c9dfc08b8cfb6514eeb7a931ef12211b33e39078</code>
+          <button type="button" class="sha-copy" data-copy-sha data-copied="已复制">复制</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <span class="brand">
+          <img src="/assets/icon.png" width="24" height="24" alt="">
+          <span>ChromecastRemote</span>
+        </span>
+        <nav class="footer-links" aria-label="页脚链接">
+          <a href="https://github.com/wherexml/ChromecastRemote" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/wherexml/ChromecastRemote/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/wherexml/ChromecastRemote/blob/main/LICENSE" target="_blank" rel="noopener">MIT 协议</a>
+          <a href="/">English</a>
+        </nav>
+      </div>
+      <p class="footer-note">
+        Copyright © 2026 Skylance LLC. 基于 MIT 协议开源。本项目为独立开源工具，与 Google LLC 无任何隶属、赞助或背书关系；Chromecast 与 Google TV 为 Google LLC 的注册商标。
+      </p>
+    </div>
+  </footer>
+
+  <script src="/assets/main.js?v=1" defer></script>
+</body>
+</html>

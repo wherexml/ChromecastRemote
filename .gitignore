@@ -1,0 +1,14 @@
+.DS_Store
+build/
+dist/
+.build/
+.swiftpm/
+*.dmg
+*.pkg
+*.zip
+*.log
+*.bak
+*.bak*
+.wrangler/
+node_modules/
+website/downloads/
