@@ -65,6 +65,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         refreshAccessibilityStatus()
 
         wireCallbacks()
+        setupMainMenu()
         setupStatusItem()
         startMonitors()
 
@@ -150,14 +151,41 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         }
     }
 
+    private func setupMainMenu() {
+        let mainMenu = NSMenu()
+        let appMenuItem = NSMenuItem()
+        mainMenu.addItem(appMenuItem)
+
+        let appMenu = NSMenu()
+        let quitItem = NSMenuItem(
+            title: "退出 ChromecastRemote",
+            action: #selector(NSApplication.terminate(_:)),
+            keyEquivalent: "q"
+        )
+        appMenu.addItem(quitItem)
+        appMenuItem.submenu = appMenu
+
+        let windowMenuItem = NSMenuItem()
+        mainMenu.addItem(windowMenuItem)
+        let windowMenu = NSMenu(title: "窗口")
+        windowMenu.addItem(NSMenuItem(
+            title: "关闭窗口",
+            action: #selector(NSWindow.performClose(_:)),
+            keyEquivalent: "w"
+        ))
+        windowMenuItem.submenu = windowMenu
+
+        NSApp.mainMenu = mainMenu
+    }
+
     private func setupStatusItem() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         updateStatusIcon()
         if let button = statusItem.button {
             button.target = self
-            button.action = #selector(handleStatusItemClick(_:))
-            button.sendAction(on: [.leftMouseUp, .rightMouseUp])
-            button.toolTip = "Chromecast Remote · 左键速览 / 右键菜单"
+            button.action = #selector(togglePopover(_:))
+            button.sendAction(on: [.leftMouseUp])
+            button.toolTip = "ChromecastRemote"
         }
 
         let hosting = NSHostingController(rootView: MenuBarPopoverView(vm: vm))
@@ -282,84 +310,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         button.imagePosition = .imageOnly
         button.alphaValue = 1.0
     }
-
-    @objc private func handleStatusItemClick(_ sender: Any?) {
-        if let event = NSApp.currentEvent,
-           event.type == .rightMouseUp || (event.type == .leftMouseUp && event.modifierFlags.contains(.control)) {
-            popover.performClose(nil)
-            showContextMenu()
-            return
-        }
-        togglePopover(sender)
-    }
-
-    private func showContextMenu() {
-        refreshAudioInputState()
-        let menu = NSMenu()
-        let openOverview = NSMenuItem(title: "键位总览", action: #selector(menuOpenOverview), keyEquivalent: "")
-        openOverview.target = self
-        menu.addItem(openOverview)
-
-        let openMappings = NSMenuItem(title: "按键映射…", action: #selector(menuOpenMappings), keyEquivalent: "")
-        openMappings.target = self
-        menu.addItem(openMappings)
-
-        let openDiag = NSMenuItem(title: "实时诊断", action: #selector(menuOpenDiagnostics), keyEquivalent: "")
-        openDiag.target = self
-        menu.addItem(openDiag)
-
-        let openSettings = NSMenuItem(title: "设置…", action: #selector(menuOpenSettings), keyEquivalent: "")
-        openSettings.target = self
-        menu.addItem(openSettings)
-
-        menu.addItem(.separator())
-
-        let toggleEnabled = NSMenuItem(title: "启用按键映射", action: #selector(menuToggleEnabled), keyEquivalent: "")
-        toggleEnabled.target = self
-        toggleEnabled.state = vm.config.enabled ? .on : .off
-        menu.addItem(toggleEnabled)
-
-        let toggleMouse = NSMenuItem(title: "方向键飞鼠模式", action: #selector(menuToggleMouse), keyEquivalent: "")
-        toggleMouse.target = self
-        toggleMouse.state = vm.config.mouseModeEnabled ? .on : .off
-        menu.addItem(toggleMouse)
-
-        let micTitle = (vm.isMicStreaming || vm.isHandsFreeMicActive) ? "停止遥控器收音" : "开启遥控器收音"
-        let toggleMic = NSMenuItem(title: micTitle, action: #selector(menuToggleMic), keyEquivalent: "")
-        toggleMic.target = self
-        toggleMic.isEnabled = (vm.atvvState == .ready && vm.blackHoleDeviceName != nil)
-        menu.addItem(toggleMic)
-
-        menu.addItem(.separator())
-
-        let restart = NSMenuItem(title: "重启监听", action: #selector(menuRestartMonitors), keyEquivalent: "")
-        restart.target = self
-        menu.addItem(restart)
-
-        let quit = NSMenuItem(title: "退出 Chromecast Remote", action: #selector(menuQuit), keyEquivalent: "")
-        quit.target = self
-        menu.addItem(quit)
-
-        statusItem.menu = menu
-        statusItem.button?.performClick(nil)
-        statusItem.menu = nil
-    }
-
-    @objc private func menuOpenOverview() { openSettingsWindow(page: .overview) }
-    @objc private func menuOpenMappings() { openSettingsWindow(page: .mappings) }
-    @objc private func menuOpenDiagnostics() { openSettingsWindow(page: .diagnostics) }
-    @objc private func menuOpenSettings() { openSettingsWindow(page: .settings) }
-    @objc private func menuToggleEnabled() {
-        vm.config.enabled.toggle()
-        vm.onConfigChanged?(vm.config)
-    }
-    @objc private func menuToggleMouse() {
-        vm.config.mouseModeEnabled.toggle()
-        vm.onConfigChanged?(vm.config)
-    }
-    @objc private func menuToggleMic() { vm.onToggleManualMic?() }
-    @objc private func menuRestartMonitors() { startMonitors() }
-    @objc private func menuQuit() { NSApp.terminate(nil) }
 
     @objc private func togglePopover(_ sender: Any?) {
         if popover.isShown {

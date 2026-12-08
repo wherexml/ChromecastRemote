@@ -28,6 +28,7 @@ fi
 
 rm -rf "${STAGE_DIR}"
 mkdir -p "${STAGE_DIR}" "${DIST_DIR}"
+touch "${ROOT_DIR}/build/.metadata_never_index"
 
 echo "=== Step 1/5: Build & Hardened Runtime Developer ID sign ==="
 BUILD_ONLY=1 SIGN_IDENTITY="${SIGN_IDENTITY}" "${ROOT_DIR}/scripts/build_and_install.sh"

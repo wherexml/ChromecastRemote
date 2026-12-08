@@ -495,6 +495,7 @@ struct MenuBarPopoverView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var contrast
     @State private var hoveringPreview = false
+    @State private var hoveringQuit = false
 
     private var drawerTab: PopoverDrawerTab {
         if let override = vm.debugPopoverDrawer, let t = PopoverDrawerTab(rawValue: override) {
@@ -732,10 +733,6 @@ struct MenuBarPopoverView: View {
             },
             .item(id: "profile", title: "安装蓝牙描述文件…", systemImage: "doc.badge.gearshape") {
                 vm.onInstallMobileConfig?()
-            },
-            .separator(id: "sep-2"),
-            .item(id: "quit", title: "退出应用", systemImage: "power", destructive: true) {
-                vm.onQuit?()
             },
         ]
         if vm.isSkylanceDriverInstalled {
@@ -1314,35 +1311,62 @@ struct MenuBarPopoverView: View {
     // MARK: - 6. Whisper-Clean Docked Footer
 
     private func footerBar(_ p: GlissePalette) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 6) {
             Button {
                 vm.onOpenPage?(.settings, .permissions)
             } label: {
-                HStack(spacing: 9) {
+                HStack(spacing: 7) {
                     statusMicroDot(p, label: "AX", ok: vm.isAccessibilityTrusted, warn: !vm.isAccessibilityTrusted)
                     statusMicroDot(p, label: "ATVV", ok: vm.atvvState == .ready, warn: vm.atvvState == .unauthorized)
                     statusMicroDot(p, label: "14键", ok: vm.isNormalKeyChannelHealthy, warn: vm.isLogRedacted)
                 }
-                .padding(.horizontal, 10)
+                .padding(.horizontal, 9)
                 .frame(height: 28)
                 .background(Capsule().fill(p.fieldBg))
                 .overlay(Capsule().stroke(p.cardHairline, lineWidth: p.hairline))
             }
             .buttonStyle(.plain)
+            .fixedSize(horizontal: true, vertical: false)
             .help("查看权限与通道状态")
 
             Spacer(minLength: 4)
+
+            Button {
+                vm.onQuit?()
+            } label: {
+                HStack(spacing: 4) {
+                    Image(systemName: "power")
+                        .font(.system(size: 9.8, weight: .semibold))
+                    Text("退出")
+                        .font(.system(size: 11.0, weight: .medium))
+                }
+                .foregroundStyle(hoveringQuit ? p.live : p.inkSecondary)
+                .padding(.horizontal, 10)
+                .frame(height: 28)
+                .background(
+                    Capsule().fill(hoveringQuit ? p.live.opacity(p.dark ? 0.18 : 0.11) : p.fieldBg)
+                )
+                .overlay(
+                    Capsule().stroke(hoveringQuit ? p.live.opacity(0.36) : p.cardHairline, lineWidth: p.hairline)
+                )
+                .animation(.easeOut(duration: 0.14), value: hoveringQuit)
+            }
+            .buttonStyle(.plain)
+            .fixedSize(horizontal: true, vertical: false)
+            .onHover { hoveringQuit = $0 }
+            .help("退出 ChromecastRemote (⌘Q)")
 
             GlissePrimaryPillButton(
                 palette: p,
                 title: "打开主窗口",
                 systemImage: "macwindow",
                 height: 28,
-                padX: 12,
+                padX: 11,
                 fontSize: 11.2
             ) {
                 vm.onOpenPage?(.overview, nil)
             }
+            .fixedSize(horizontal: true, vertical: false)
         }
     }
 

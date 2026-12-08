@@ -22,6 +22,8 @@ if [[ "${SIGN_IDENTITY}" == Developer\ ID\ Application:* ]]; then
 fi
 
 echo "1/5 Compiling built-in virtual mic driver SkylanceVirtualMic.driver (arm64)..."
+mkdir -p "${ROOT_DIR}/build"
+touch "${ROOT_DIR}/build/.metadata_never_index"
 rm -rf "${DRIVER_BUILD}"
 mkdir -p "${DRIVER_BUILD}/Contents/MacOS"
 clang \
@@ -113,6 +115,15 @@ ditto "${BUILD_DIR}" "${APP_BUNDLE}"
 touch "${APP_BUNDLE}"
 codesign --verify --strict --verbose=2 "${APP_BUNDLE}/Contents/Resources/SkylanceVirtualMic.driver"
 codesign --verify --strict --deep --verbose=2 "${APP_BUNDLE}"
+
+LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
+if [[ "${KEEP_BUILD_APP:-0}" != "1" ]]; then
+    "${LSREGISTER}" -u "${BUILD_DIR}" >/dev/null 2>&1 || true
+    rm -rf "${BUILD_DIR}"
+fi
+if [[ -x "${LSREGISTER}" ]]; then
+    "${LSREGISTER}" -f "${APP_BUNDLE}" >/dev/null 2>&1 || true
+fi
 
 if [[ "${NO_LAUNCH:-0}" != "1" ]]; then
     echo "5/5 Launching ${APP_BUNDLE}..."
